@@ -1,6 +1,6 @@
 /* =========================================================
    Зелений дім – каталог кімнатних рослин
-   Таблиця стилів проєкту (ЛР5), Чирва Данііл, ІН-42/1
+   Таблиця стилів проєкту (ЛР5–6), Чирва Данііл, ІН-42/1
    ========================================================= */
  
 /* Порядок шарів: пізніший шар перемагає попередній */
@@ -314,51 +314,6 @@
     color: var(--color-text);
     font-weight: 600;
     text-decoration: none;
-  }
- 
-  /* --- Категорії й сортування в каталозі --- */
-  .category-nav__list {
-    margin-block-end: var(--space-m);
-    padding: 0;
-    list-style: none;
-  }
- 
-  .category-nav__item {
-    display: inline-block;
-    margin-block: 0 var(--space-s);
-    margin-inline-end: var(--space-xs);
-  }
- 
-  .category-nav__link {
-    display: inline-block;
-    padding: var(--space-xs) var(--space-m);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    text-decoration: none;
-  }
- 
-  .category-nav__link[aria-current="page"] {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
-  }
- 
-  .sort-form {
-    margin-block-end: var(--space-l);
-  }
- 
-  .sort-form__label {
-    margin-inline-end: var(--space-s);
-    font-weight: 600;
-  }
- 
-  .sort-form__select {
-    padding: var(--space-xs) var(--space-s);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-s);
-    background-color: var(--color-surface);
-    color: var(--color-text);
   }
  
   /* --- Картка рослини --- */
@@ -857,6 +812,415 @@
  
       --shadow-card: 0 2px 12px rgb(0 0 0 / 45%);
     }
+  }
+}
+ 
+/* ---------- 7. ЛР6: компонування через flexbox ---------- */
+@layer components {
+ 
+  /* шапка: логотип, меню й пошук в один рядок, підпис автора під ними */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+ 
+  .brand {
+    flex: none;
+  }
+ 
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-s);
+  }
+ 
+  .site-nav__item {
+    margin: 0;
+  }
+ 
+  /* auto забирає вільне місце й притискає пошук праворуч */
+  .search {
+    flex: 0 1 30rem;
+    margin-inline-start: auto;
+    min-inline-size: 0;
+  }
+ 
+  .search__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin: 0;
+  }
+ 
+  .search__label {
+    margin: 0;
+  }
+ 
+  .search__input {
+    flex: 1 1 9rem;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+ 
+  .site-header__owner {
+    flex-basis: 100%;
+    margin: 0;
+  }
+ 
+  /* на 320 px довге слово в заголовку виходило за край */
+  h1 {
+    font-size: clamp(1.7rem, 1.2rem + 2.5vw, 2.25rem);
+    overflow-wrap: break-word;
+  }
+ 
+  /* кнопки розставляє gap батька, власний відступ не потрібен */
+  .button {
+    margin-inline-end: 0;
+    text-decoration: none;
+  }
+ 
+  /* хлібні крихти */
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+ 
+  .breadcrumbs__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin: 0;
+  }
+ 
+  .breadcrumbs__item + .breadcrumbs__item::before {
+    margin: 0;
+  }
+ 
+  /* підвал: заголовок і копірайт на всю ширину, контакти й адмінка поруч */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-m) var(--space-xl);
+  }
+ 
+  .site-footer__title,
+  .site-footer__copy {
+    flex-basis: 100%;
+    margin: 0;
+  }
+ 
+  .site-footer__address,
+  .site-footer__admin {
+    margin: 0;
+  }
+}
+ 
+/* ---------- 8. ЛР6: панель фільтрів і чипи освітлення ---------- */
+@layer components {
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m) var(--space-l);
+    margin-block-end: var(--space-l);
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+ 
+  .filters__group {
+    flex: 1 1 26rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+ 
+  .filters__legend {
+    margin-block-end: var(--space-s);
+    padding: 0;
+    font-weight: 600;
+  }
+ 
+  .filters__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    flex: 0 1 16rem;
+    min-inline-size: 0;
+    margin: 0;
+  }
+ 
+  .filters__label {
+    font-weight: 600;
+  }
+ 
+  .filters__control {
+    min-block-size: 2.5rem;
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+ 
+  .filters__actions {
+    margin: 0;
+  }
+ 
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+ 
+  /* сам перемикач прозорий і лежить поверх чипа, тому клік і tab працюють як зазвичай */
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-weight: 600;
+    cursor: pointer;
+  }
+ 
+  .chip:hover {
+    background-color: var(--color-accent-soft);
+  }
+ 
+  .chip__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+ 
+  .chip:has(.chip__input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+ 
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+ 
+/* ---------- 9. ЛР6: картки рослин ---------- */
+@layer components {
+ 
+  /* ряди карток з перенесенням, у ЛР7 це буде grid */
+  .catalog-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+  }
+ 
+  .catalog-list__item {
+    display: flex;
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+    margin: 0;
+  }
+ 
+  /* картка – стовпчик, низ притиснутий донизу */
+  .plant-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-inline-size: 0;
+    max-inline-size: none;
+  }
+ 
+  .plant-card__title {
+    overflow-wrap: anywhere;
+  }
+ 
+  /* у стовпчику бейдж розтягнувся б на всю ширину */
+  .plant-card__badge {
+    align-self: flex-start;
+  }
+ 
+  .plant-card__text {
+    margin-block-end: var(--space-m);
+  }
+ 
+  .plant-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-m);
+    margin-block-start: auto;
+    padding-block-start: var(--space-s);
+    border-block-start: 1px solid var(--color-accent-soft);
+  }
+ 
+  .plant-card__footer p {
+    margin: 0;
+  }
+}
+ 
+/* ---------- 10. ЛР6: сторінка рослини ---------- */
+@layer components {
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-m);
+  }
+ 
+  .toc__title {
+    margin: 0;
+  }
+ 
+  .toc__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+ 
+  .toc__list li {
+    margin: 0;
+  }
+ 
+  /* фото й характеристики поруч, на вузькому екрані одне під одним */
+  .plant-details__layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-l);
+    margin-block-end: var(--space-l);
+  }
+ 
+  .plant-details__layout .photo {
+    flex: 3 1 22rem;
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin: 0;
+  }
+ 
+  .plant-details__specs {
+    flex: 2 1 18rem;
+    min-inline-size: 0;
+  }
+ 
+  .plant-details__specs h2 {
+    margin-block-start: 0;
+  }
+ 
+  .specs {
+    max-inline-size: none;
+  }
+ 
+  /* назва й значення в рядок, назви однакової ширини */
+  .specs__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
+  }
+ 
+  .specs__row + .specs__row {
+    border-block-start: 1px solid var(--color-accent-soft);
+  }
+ 
+  .specs__term {
+    flex: 0 0 10rem;
+    padding: 0;
+  }
+ 
+  .specs__value {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+    margin: 0;
+  }
+}
+ 
+/* ---------- 11. ЛР6: форми й таблиця адміністрування ---------- */
+@layer components {
+  .form__choices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+ 
+  .form__choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin: 0;
+  }
+ 
+  .form__check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+ 
+  .form__check-label {
+    margin: 0;
+  }
+ 
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+ 
+  /* широка таблиця прокручується всередині, а не вся сторінка */
+  .table-scroll {
+    position: relative;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+ 
+  .data-table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+    margin: 0;
+  }
+ 
+  .data-table td {
+    vertical-align: middle;
+  }
+ 
+  .data-table__actions .button {
+    padding: var(--space-xs) var(--space-m);
+    font-size: 0.9rem;
+  }
+}
+ 
+/* ---------- 12. Допоміжні класи ---------- */
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
  

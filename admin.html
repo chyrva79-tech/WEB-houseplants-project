@@ -18,7 +18,6 @@
         Зелений дім
       </a>
     </p>
-    <p class="site-header__owner">Чирва Данііл, група ІН-42/1. Мій каталог кімнатних рослин з порадами щодо догляду.</p>
  
     <nav class="site-nav" aria-label="Основна навігація">
       <ul class="site-nav__list">
@@ -34,6 +33,8 @@
         <button class="button button--primary" type="submit">Знайти</button>
       </form>
     </search>
+ 
+    <p class="site-header__owner">Чирва Данііл, група ІН-42/1. Мій каталог кімнатних рослин з порадами щодо догляду.</p>
   </header>
  
   <main class="page" id="main-content">
@@ -42,62 +43,94 @@
  
     <section id="plants" aria-labelledby="plants-title">
       <h2 id="plants-title">Рослини в каталозі</h2>
-      <table class="data-table">
-        <caption class="data-table__caption">Список рослин каталогу «Зелений дім»</caption>
-        <thead>
-          <tr>
-            <th scope="col">Назва</th>
-            <th scope="col">Вимоги до світла</th>
-            <th class="data-table__num" scope="col">Полив, раз на днів</th>
-            <th scope="col">Безпечна для тварин</th>
-            <th scope="col">Дії</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Монстера</th>
-            <td>розсіяне світло</td>
-            <td class="data-table__num"><data value="7">7</data></td>
-            <td class="data-table__pet" data-pet-safe="false">ні</td>
-            <td><a class="data-table__action" href="admin-edit.html">Редагувати: Монстера</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Сансев'єрія</th>
-            <td>півтінь</td>
-            <td class="data-table__num"><data value="14">14</data></td>
-            <td class="data-table__pet" data-pet-safe="false">ні</td>
-            <td><a class="data-table__action" href="admin-edit.html">Редагувати: Сансев'єрія</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Хлорофітум</th>
-            <td>розсіяне світло</td>
-            <td class="data-table__num"><data value="5">5</data></td>
-            <td class="data-table__pet" data-pet-safe="true">так</td>
-            <td><a class="data-table__action" href="admin-edit.html">Редагувати: Хлорофітум</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Калатея</th>
-            <td>півтінь</td>
-            <td class="data-table__num"><data value="4">4</data></td>
-            <td class="data-table__pet" data-pet-safe="true">так</td>
-            <td><a class="data-table__action" href="admin-edit.html">Редагувати: Калатея</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Фікус Бенджаміна</th>
-            <td>яскраве світло</td>
-            <td class="data-table__num"><data value="7">7</data></td>
-            <td class="data-table__pet" data-pet-safe="false">ні</td>
-            <td><a class="data-table__action" href="admin-edit.html">Редагувати: Фікус Бенджаміна</a></td>
-          </tr>
-          <tr>
-            <th scope="row">Ехеверія</th>
-            <td>яскраве світло</td>
-            <td class="data-table__num"><data value="14">14</data></td>
-            <td class="data-table__pet" data-pet-safe="true">так</td>
-            <td><a class="data-table__action" href="admin-edit.html">Редагувати: Ехеверія</a></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="plants-title">
+        <table class="data-table">
+          <caption class="data-table__caption">Список рослин каталогу «Зелений дім»</caption>
+          <thead>
+            <tr>
+              <th scope="col">Назва</th>
+              <th scope="col">Вимоги до світла</th>
+              <th class="data-table__num" scope="col">Полив, раз на днів</th>
+              <th scope="col">Безпечна для тварин</th>
+              <th scope="col">Дії</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Монстера</th>
+              <td>розсіяне світло</td>
+              <td class="data-table__num"><data value="7">7</data></td>
+              <td class="data-table__pet" data-pet-safe="false">ні</td>
+              <td>
+                <p class="data-table__actions">
+                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Монстера</span></a>
+                  <a class="button button--secondary" href="details.html">Переглянути<span class="visually-hidden"> Монстера</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Сансев'єрія</th>
+              <td>півтінь</td>
+              <td class="data-table__num"><data value="14">14</data></td>
+              <td class="data-table__pet" data-pet-safe="false">ні</td>
+              <td>
+                <p class="data-table__actions">
+                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Сансев'єрія</span></a>
+                  <a class="button button--secondary" href="details.html">Переглянути<span class="visually-hidden"> Сансев'єрія</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Хлорофітум</th>
+              <td>розсіяне світло</td>
+              <td class="data-table__num"><data value="5">5</data></td>
+              <td class="data-table__pet" data-pet-safe="true">так</td>
+              <td>
+                <p class="data-table__actions">
+                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Хлорофітум</span></a>
+                  <a class="button button--secondary" href="details.html">Переглянути<span class="visually-hidden"> Хлорофітум</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Калатея</th>
+              <td>півтінь</td>
+              <td class="data-table__num"><data value="4">4</data></td>
+              <td class="data-table__pet" data-pet-safe="true">так</td>
+              <td>
+                <p class="data-table__actions">
+                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Калатея</span></a>
+                  <a class="button button--secondary" href="details.html">Переглянути<span class="visually-hidden"> Калатея</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Фікус Бенджаміна</th>
+              <td>яскраве світло</td>
+              <td class="data-table__num"><data value="7">7</data></td>
+              <td class="data-table__pet" data-pet-safe="false">ні</td>
+              <td>
+                <p class="data-table__actions">
+                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Фікус Бенджаміна</span></a>
+                  <a class="button button--secondary" href="details.html">Переглянути<span class="visually-hidden"> Фікус Бенджаміна</span></a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Ехеверія</th>
+              <td>яскраве світло</td>
+              <td class="data-table__num"><data value="14">14</data></td>
+              <td class="data-table__pet" data-pet-safe="true">так</td>
+              <td>
+                <p class="data-table__actions">
+                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Ехеверія</span></a>
+                  <a class="button button--secondary" href="details.html">Переглянути<span class="visually-hidden"> Ехеверія</span></a>
+                </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
  
     <section id="add" aria-labelledby="add-title">

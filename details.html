@@ -18,7 +18,6 @@
         Зелений дім
       </a>
     </p>
-    <p class="site-header__owner">Чирва Данііл, група ІН-42/1. Мій каталог кімнатних рослин з порадами щодо догляду.</p>
  
     <nav class="site-nav" aria-label="Основна навігація">
       <ul class="site-nav__list">
@@ -34,6 +33,8 @@
         <button class="button button--primary" type="submit">Знайти</button>
       </form>
     </search>
+ 
+    <p class="site-header__owner">Чирва Данііл, група ІН-42/1. Мій каталог кімнатних рослин з порадами щодо догляду.</p>
   </header>
  
   <main class="page page--text" id="main-content">
@@ -60,6 +61,12 @@
       <section id="description" aria-labelledby="description-title">
         <h2 id="description-title">Опис</h2>
  
+        <p><strong>Монстера делікатесна</strong> – велика тропічна ліана родом із Центральної Америки. У кімнатних умовах вона виростає до трьох метрів і стає окрасою світлої вітальні чи офісу.</p>
+        <p>Головна особливість рослини – великі листки з <em>прорізами та отворами</em>, які з’являються в міру дорослішання. Монстера любить вологе повітря, тож листя варто регулярно обприскувати й протирати від пилу.</p>
+        <p>Рослина <strong>отруйна для котів і собак</strong>: сік листя подразнює слизові оболонки, тому горщик краще ставити там, куди тварини не дістануть.</p>
+      </section>
+ 
+      <div class="plant-details__layout">
         <figure class="photo">
           <picture>
             <source type="image/avif" srcset="images/monstera-800w.avif">
@@ -72,65 +79,69 @@
           <figcaption class="photo__caption">Монстера делікатесна в домашніх умовах</figcaption>
         </figure>
  
-        <p><strong>Монстера делікатесна</strong> – велика тропічна ліана родом із Центральної Америки. У кімнатних умовах вона виростає до трьох метрів і стає окрасою світлої вітальні чи офісу.</p>
-        <p>Головна особливість рослини – великі листки з <em>прорізами та отворами</em>, які з’являються в міру дорослішання. Монстера любить вологе повітря, тож листя варто регулярно обприскувати й протирати від пилу.</p>
-        <p>Рослина <strong>отруйна для котів і собак</strong>: сік листя подразнює слизові оболонки, тому горщик краще ставити там, куди тварини не дістануть.</p>
-      </section>
- 
-      <section id="characteristics" aria-labelledby="characteristics-title">
-        <h2 id="characteristics-title">Характеристики</h2>
-        <dl class="specs">
-          <dt class="specs__term">Вимоги до світла</dt>
-          <dd class="specs__value">Розсіяне світло</dd>
- 
-          <dt class="specs__term">Частота поливу</dt>
-          <dd class="specs__value">раз на <data value="7">7 днів</data></dd>
- 
-          <dt class="specs__term">Максимальна висота</dt>
-          <dd class="specs__value"><data value="300">до 300 см</data></dd>
- 
-          <dt class="specs__term">Найкращий час пересадки</dt>
-          <dd class="specs__value"><time datetime="2027-04">квітень</time></dd>
- 
-          <dt class="specs__term">Безпечна для тварин</dt>
-          <dd class="specs__value">Ні</dd>
-        </dl>
-      </section>
+        <section class="plant-details__specs" id="characteristics" aria-labelledby="characteristics-title">
+          <h2 id="characteristics-title">Характеристики</h2>
+          <dl class="specs">
+            <div class="specs__row">
+              <dt class="specs__term">Вимоги до світла</dt>
+              <dd class="specs__value">Розсіяне світло</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Частота поливу</dt>
+              <dd class="specs__value">раз на <data value="7">7 днів</data></dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Максимальна висота</dt>
+              <dd class="specs__value"><data value="300">до 300 см</data></dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Найкращий час пересадки</dt>
+              <dd class="specs__value"><time datetime="2027-04">квітень</time></dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Безпечна для тварин</dt>
+              <dd class="specs__value">Ні</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
  
       <section id="seasons" aria-labelledby="seasons-title">
         <h2 id="seasons-title">Догляд за сезонами</h2>
-        <table class="data-table">
-          <caption class="data-table__caption">Догляд за монстерою протягом року</caption>
-          <thead>
-            <tr>
-              <th scope="col">Сезон</th>
-              <th class="data-table__num" scope="col">Частота поливу</th>
-              <th scope="col">Освітлення</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Весна</th>
-              <td class="data-table__num">раз на <data value="7">7 днів</data></td>
-              <td>Розсіяне, біля східного вікна</td>
-            </tr>
-            <tr>
-              <th scope="row">Літо</th>
-              <td class="data-table__num">раз на <data value="5">5 днів</data></td>
-              <td>Розсіяне, притінення від прямого сонця</td>
-            </tr>
-            <tr>
-              <th scope="row">Осінь</th>
-              <td class="data-table__num">раз на <data value="10">10 днів</data></td>
-              <td>Розсіяне, ближче до вікна</td>
-            </tr>
-            <tr>
-              <th scope="row">Зима</th>
-              <td class="data-table__num">раз на <data value="14">14 днів</data></td>
-              <td>Максимум світла, за потреби фітолампа</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="seasons-title">
+          <table class="data-table">
+            <caption class="data-table__caption">Догляд за монстерою протягом року</caption>
+            <thead>
+              <tr>
+                <th scope="col">Сезон</th>
+                <th class="data-table__num" scope="col">Частота поливу</th>
+                <th scope="col">Освітлення</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Весна</th>
+                <td class="data-table__num">раз на <data value="7">7 днів</data></td>
+                <td>Розсіяне, біля східного вікна</td>
+              </tr>
+              <tr>
+                <th scope="row">Літо</th>
+                <td class="data-table__num">раз на <data value="5">5 днів</data></td>
+                <td>Розсіяне, притінення від прямого сонця</td>
+              </tr>
+              <tr>
+                <th scope="row">Осінь</th>
+                <td class="data-table__num">раз на <data value="10">10 днів</data></td>
+                <td>Розсіяне, ближче до вікна</td>
+              </tr>
+              <tr>
+                <th scope="row">Зима</th>
+                <td class="data-table__num">раз на <data value="14">14 днів</data></td>
+                <td>Максимум світла, за потреби фітолампа</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
  
       <section id="review" aria-labelledby="review-title">
