@@ -1212,7 +1212,45 @@
   }
 }
  
-/* ---------- 12. Допоміжні класи ---------- */
+/* ---------- 12. ЛР7: каркас сторінки ---------- */
+@layer components {
+ 
+  /* три області, середня забирає вільну висоту, тож підвал внизу вікна */
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "facts"
+      "footer";
+    min-block-size: 100dvh;
+  }
+ 
+  .site-header {
+    grid-area: header;
+  }
+ 
+  .page {
+    grid-area: main;
+    inline-size: min(100%, 75rem);
+    margin-inline: auto;
+  }
+ 
+  /* блок «Цікаві факти» є лише на головній, на інших сторінках рядок порожній */
+  .facts {
+    grid-area: facts;
+    inline-size: min(100%, 75rem);
+    margin-inline: auto;
+  }
+ 
+  .site-footer {
+    grid-area: footer;
+  }
+}
+ 
+/* ---------- 16. Допоміжні класи ---------- */
 @layer utilities {
   .visually-hidden {
     position: absolute;
