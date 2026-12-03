@@ -1292,6 +1292,47 @@
   }
 }
  
+/* ---------- 14. ЛР7: сторінка рослини ---------- */
+@layer components {
+ 
+  /* фото й характеристики в два стовпці, на вузькому екрані в один */
+  .plant-details__layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-l);
+  }
+ 
+  .plant-details__layout .photo {
+    flex: none;
+  }
+ 
+  .plant-details__specs {
+    flex: none;
+  }
+ 
+  /* назви в одному стовпці, значення в другому для всіх рядків */
+  .specs {
+    display: grid;
+    grid-template-columns: minmax(7rem, 35%) minmax(0, 1fr);
+    column-gap: var(--space-m);
+  }
+ 
+  .specs__row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+ 
+  .specs__term {
+    flex: none;
+  }
+ 
+  .specs__value {
+    flex: none;
+  }
+}
+ 
 /* ---------- 16. Допоміжні класи ---------- */
 @layer utilities {
   .visually-hidden {
