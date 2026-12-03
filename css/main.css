@@ -1333,6 +1333,34 @@
   }
 }
  
+/* ---------- 15. ЛР7: сітка полів форм ---------- */
+@layer components {
+  .form {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0 var(--space-m);
+    max-inline-size: 48rem;
+  }
+ 
+  /* групи, підказки й кнопки займають весь рядок */
+  .form > * {
+    grid-column: 1 / -1;
+  }
+ 
+  /* усередині групи поля стають у стовпці */
+  .form__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    column-gap: var(--space-m);
+    align-items: end;
+  }
+ 
+  .form__group > .form__hint,
+  .form__group > .form__choices {
+    grid-column: 1 / -1;
+  }
+}
+ 
 /* ---------- 16. Допоміжні класи ---------- */
 @layer utilities {
   .visually-hidden {
