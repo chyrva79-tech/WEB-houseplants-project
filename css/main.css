@@ -1250,6 +1250,26 @@
   }
 }
  
+/* ---------- 13. ЛР7: сітка каталогу ---------- */
+@layer components {
+ 
+  /* стовпців стільки, скільки вміститься; min() рятує на вузьких екранах */
+  .catalog-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+ 
+  .plant-card__image {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+ 
 /* ---------- 16. Допоміжні класи ---------- */
 @layer utilities {
   .visually-hidden {
