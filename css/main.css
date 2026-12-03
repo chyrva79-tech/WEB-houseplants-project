@@ -1257,9 +1257,31 @@
   .catalog-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: var(--space-l);
+    column-gap: var(--space-l);
+    row-gap: 0;
     padding: 0;
     list-style: none;
+  }
+ 
+  /* 7 частин картки = 7 рядків сітки, відступ між рядами карток – нижній margin */
+  .catalog-list__item {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+    margin-block-end: var(--space-l);
+  }
+ 
+  .plant-card {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+ 
+  .plant-card__footer {
+    align-self: end;
+    margin-block-start: 0;
   }
  
   .plant-card__image {
