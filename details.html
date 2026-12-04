@@ -7,6 +7,7 @@
   <meta name="description" content="Монстера делікатесна: опис, вимоги до світла, частота поливу та догляд за сезонами.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/details-page.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -41,112 +42,70 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Каталог</a></li>
-        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="details.html" aria-current="page">Монстера</a></li>
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="details.html" aria-current="page">Рослина</a></li>
       </ol>
     </nav>
  
-    <article class="plant-details">
-      <h1 class="plant-details__title">Монстера делікатесна</h1>
+    <div id="details-root">
+      <noscript>
+        <p>Сторінка формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб переглянути рослину.</p>
+      </noscript>
+    </div>
  
-      <nav class="toc" aria-label="На цій сторінці">
-        <p class="toc__title">На цій сторінці:</p>
-        <ul class="toc__list">
-          <li><a href="#description">Опис</a></li>
-          <li><a href="#characteristics">Характеристики</a></li>
-          <li><a href="#seasons">Догляд за сезонами</a></li>
-          <li><a href="#review">Відгук</a></li>
-        </ul>
-      </nav>
+    <template id="details-template">
+      <article class="plant-details">
+        <h1 class="plant-details__title"></h1>
  
-      <section id="description" aria-labelledby="description-title">
-        <h2 id="description-title">Опис</h2>
+        <nav class="toc" aria-label="На цій сторінці">
+          <p class="toc__title">На цій сторінці:</p>
+          <ul class="toc__list">
+            <li><a href="#description">Опис</a></li>
+            <li><a href="#characteristics">Характеристики</a></li>
+            <li><a href="#seasons">Догляд за сезонами</a></li>
+            <li><a href="#review">Відгук</a></li>
+          </ul>
+        </nav>
  
-        <p><strong>Монстера делікатесна</strong> – велика тропічна ліана родом із Центральної Америки. У кімнатних умовах вона виростає до трьох метрів і стає окрасою світлої вітальні чи офісу.</p>
-        <p>Головна особливість рослини – великі листки з <em>прорізами та отворами</em>, які з’являються в міру дорослішання. Монстера любить вологе повітря, тож листя варто регулярно обприскувати й протирати від пилу.</p>
-        <p>Рослина <strong>отруйна для котів і собак</strong>: сік листя подразнює слизові оболонки, тому горщик краще ставити там, куди тварини не дістануть.</p>
-      </section>
- 
-      <div class="plant-details__layout">
-        <figure class="photo">
-          <picture>
-            <source type="image/avif" srcset="images/monstera-800w.avif">
-            <source type="image/webp" srcset="images/monstera-800w.webp">
-            <img class="photo__image" src="images/monstera-800w.jpg"
-                 width="800" height="600"
-                 alt="Монстера з великим розрізаним листям у горщику"
-                 fetchpriority="high">
-          </picture>
-          <figcaption class="photo__caption">Монстера делікатесна в домашніх умовах</figcaption>
-        </figure>
- 
-        <section class="plant-details__specs" id="characteristics" aria-labelledby="characteristics-title">
-          <h2 id="characteristics-title">Характеристики</h2>
-          <dl class="specs">
-            <div class="specs__row">
-              <dt class="specs__term">Вимоги до світла</dt>
-              <dd class="specs__value">Розсіяне світло</dd>
-            </div>
-            <div class="specs__row">
-              <dt class="specs__term">Частота поливу</dt>
-              <dd class="specs__value">раз на <data value="7">7 днів</data></dd>
-            </div>
-            <div class="specs__row">
-              <dt class="specs__term">Максимальна висота</dt>
-              <dd class="specs__value"><data value="300">до 300 см</data></dd>
-            </div>
-            <div class="specs__row">
-              <dt class="specs__term">Найкращий час пересадки</dt>
-              <dd class="specs__value"><time datetime="2027-04">квітень</time></dd>
-            </div>
-            <div class="specs__row">
-              <dt class="specs__term">Безпечна для тварин</dt>
-              <dd class="specs__value">Ні</dd>
-            </div>
-          </dl>
+        <section id="description" aria-labelledby="description-title">
+          <h2 id="description-title">Опис</h2>
+          <p class="plant-details__description"></p>
         </section>
-      </div>
  
-      <section id="seasons" aria-labelledby="seasons-title">
-        <h2 id="seasons-title">Догляд за сезонами</h2>
-        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="seasons-title">
-          <table class="data-table">
-            <caption class="data-table__caption">Догляд за монстерою протягом року</caption>
-            <thead>
-              <tr>
-                <th scope="col">Сезон</th>
-                <th class="data-table__num" scope="col">Частота поливу</th>
-                <th scope="col">Освітлення</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Весна</th>
-                <td class="data-table__num">раз на <data value="7">7 днів</data></td>
-                <td>Розсіяне, біля східного вікна</td>
-              </tr>
-              <tr>
-                <th scope="row">Літо</th>
-                <td class="data-table__num">раз на <data value="5">5 днів</data></td>
-                <td>Розсіяне, притінення від прямого сонця</td>
-              </tr>
-              <tr>
-                <th scope="row">Осінь</th>
-                <td class="data-table__num">раз на <data value="10">10 днів</data></td>
-                <td>Розсіяне, ближче до вікна</td>
-              </tr>
-              <tr>
-                <th scope="row">Зима</th>
-                <td class="data-table__num">раз на <data value="14">14 днів</data></td>
-                <td>Максимум світла, за потреби фітолампа</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="plant-details__layout">
+          <figure class="photo">
+            <img class="photo__image" width="800" height="600" alt="">
+            <figcaption class="photo__caption"></figcaption>
+          </figure>
+ 
+          <section class="plant-details__specs" id="characteristics" aria-labelledby="characteristics-title">
+            <h2 id="characteristics-title">Характеристики</h2>
+            <dl class="specs"></dl>
+          </section>
         </div>
-      </section>
  
+        <section id="seasons" aria-labelledby="seasons-title">
+          <h2 id="seasons-title">Догляд за сезонами</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="seasons-title">
+            <table class="data-table">
+              <caption class="data-table__caption"></caption>
+              <thead>
+                <tr>
+                  <th scope="col">Сезон</th>
+                  <th class="data-table__num" scope="col">Частота поливу</th>
+                  <th scope="col">Освітлення</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </template>
+ 
+    <div class="plant-details plant-details--review">
       <section id="review" aria-labelledby="review-title">
         <h2 id="review-title">Відгук</h2>
-        <p>Розкажіть, як вам доглядати за монстерою. Поля з позначкою «обов’язково» потрібно заповнити.</p>
+        <p>Розкажіть, як вам доглядати за цією рослиною. Поля з позначкою «обов’язково» потрібно заповнити.</p>
         <form class="form" id="review-form" action="details.html" method="get">
           <fieldset class="form__group">
             <legend class="form__legend">Контактні дані</legend>
@@ -208,7 +167,7 @@
       </section>
  
       <p class="back-link"><a href="index.html">Повернутися до каталогу</a></p>
-    </article>
+    </div>
   </main>
  
   <footer class="site-footer" id="contacts">
