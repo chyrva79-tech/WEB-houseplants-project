@@ -7,6 +7,7 @@
   <meta name="description" content="Каталог кімнатних рослин: вимоги до світла, частота поливу, висота та безпечність для тварин.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти до каталогу</a>
@@ -66,164 +67,31 @@
         </p>
       </form>
  
-      <ul class="catalog-list">
-        <li class="catalog-list__item">
-          <article class="plant-card">
-            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html">Монстера</a></h2>
-            <p class="plant-card__media">
-              <img class="plant-card__image" src="images/monstera-320w.jpg"
-                   srcset="images/monstera-320w.jpg 320w, images/monstera-800w.jpg 800w"
-                   sizes="(max-width: 600px) 320px, 800px"
-                   width="320" height="240"
-                   title="Монстера"
-                   alt="Монстера з великим розрізаним листям"
-                   fetchpriority="high">
-            </p>
-            <p class="plant-card__badge" data-light="diffused">Світло: розсіяне</p>
-            <p class="plant-card__meta">Максимальна висота: до 300 см</p>
-            <p class="plant-card__meta">Пересадка: <time datetime="2027-04">квітень</time></p>
-            <p class="plant-card__text">Велика ліана з декоративним листям. Любить вологе повітря та потребує опори для росту.</p>
-            <div class="plant-card__footer">
-              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="7">7 днів</data></p>
-              <p class="plant-card__pet" data-pet-safe="false">Безпечна для тварин: ні</p>
-            </div>
-          </article>
-        </li>
-        <li class="catalog-list__item">
-          <article class="plant-card">
-            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html">Сансев'єрія</a></h2>
-            <p class="plant-card__media">
-              <img class="plant-card__image" src="images/sansevieria-320w.jpg"
-                   srcset="images/sansevieria-320w.jpg 320w, images/sansevieria-800w.jpg 800w"
-                   sizes="(max-width: 600px) 320px, 800px"
-                   width="320" height="240"
-                   title="Сансев'єрія"
-                   alt="Сансев'єрія з прямим смугастим листям"
-                   loading="lazy">
-            </p>
-            <p class="plant-card__badge" data-light="shade">Світло: півтінь</p>
-            <p class="plant-card__meta">Максимальна висота: до 120 см</p>
-            <p class="plant-card__meta">Пересадка: <time datetime="2027-03">березень</time></p>
-            <p class="plant-card__text">Дуже витривала рослина для початківців. Переносить посуху та нестачу світла.</p>
-            <div class="plant-card__footer">
-              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="14">14 днів</data></p>
-              <p class="plant-card__pet" data-pet-safe="false">Безпечна для тварин: ні</p>
-            </div>
-          </article>
-        </li>
-        <li class="catalog-list__item">
-          <article class="plant-card">
-            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html">Хлорофітум</a></h2>
-            <p class="plant-card__media">
-              <img class="plant-card__image" src="images/chlorophytum-320w.jpg"
-                   srcset="images/chlorophytum-320w.jpg 320w, images/chlorophytum-800w.jpg 800w"
-                   sizes="(max-width: 600px) 320px, 800px"
-                   width="320" height="240"
-                   title="Хлорофітум"
-                   alt="Хлорофітум з довгим смугастим листям"
-                   loading="lazy">
-            </p>
-            <p class="plant-card__badge" data-light="diffused">Світло: розсіяне</p>
-            <p class="plant-card__meta">Максимальна висота: до 60 см</p>
-            <p class="plant-card__meta">Пересадка: <time datetime="2027-04">квітень</time></p>
-            <p class="plant-card__text">Невибаглива рослина, яка добре очищає повітря і легко розмножується.</p>
-            <div class="plant-card__footer">
-              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="5">5 днів</data></p>
-              <p class="plant-card__pet" data-pet-safe="true">Безпечна для тварин: так</p>
-            </div>
-          </article>
-        </li>
-        <li class="catalog-list__item">
-          <article class="plant-card">
-            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html">Калатея</a></h2>
-            <p class="plant-card__media">
-              <img class="plant-card__image" src="images/calathea-320w.jpg"
-                   srcset="images/calathea-320w.jpg 320w, images/calathea-800w.jpg 800w"
-                   sizes="(max-width: 600px) 320px, 800px"
-                   width="320" height="240"
-                   title="Калатея"
-                   alt="Калатея з візерунчастим листям"
-                   loading="lazy">
-            </p>
-            <p class="plant-card__badge" data-light="shade">Світло: півтінь</p>
-            <p class="plant-card__meta">Максимальна висота: до 80 см</p>
-            <p class="plant-card__meta">Пересадка: <time datetime="2027-05">травень</time></p>
-            <p class="plant-card__text">Рослина з яскравим візерунком на листі. Потребує м'якої води та високої вологості.</p>
-            <div class="plant-card__footer">
-              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="4">4 дні</data></p>
-              <p class="plant-card__pet" data-pet-safe="true">Безпечна для тварин: так</p>
-            </div>
-          </article>
-        </li>
-        <li class="catalog-list__item">
-          <article class="plant-card">
-            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html">Фікус Бенджаміна</a></h2>
-            <p class="plant-card__media">
-              <img class="plant-card__image" src="images/ficus-320w.jpg"
-                   srcset="images/ficus-320w.jpg 320w, images/ficus-800w.jpg 800w"
-                   sizes="(max-width: 600px) 320px, 800px"
-                   width="320" height="240"
-                   title="Фікус Бенджаміна"
-                   alt="Фікус Бенджаміна з дрібним глянцевим листям"
-                   loading="lazy">
-            </p>
-            <p class="plant-card__badge" data-light="bright">Світло: яскраве</p>
-            <p class="plant-card__meta">Максимальна висота: до 300 см</p>
-            <p class="plant-card__meta">Пересадка: <time datetime="2027-03">березень</time></p>
-            <p class="plant-card__text">Деревце з густою кроною. Не любить переставлянь і протягів.</p>
-            <div class="plant-card__footer">
-              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="7">7 днів</data></p>
-              <p class="plant-card__pet" data-pet-safe="false">Безпечна для тварин: ні</p>
-            </div>
-          </article>
-        </li>
-        <li class="catalog-list__item">
-          <article class="plant-card">
-            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html">Ехеверія</a></h2>
-            <p class="plant-card__media">
-              <img class="plant-card__image" src="images/echeveria-320w.jpg"
-                   srcset="images/echeveria-320w.jpg 320w, images/echeveria-800w.jpg 800w"
-                   sizes="(max-width: 600px) 320px, 800px"
-                   width="320" height="240"
-                   title="Ехеверія"
-                   alt="Ехеверія — сукулент із щільною розеткою листя"
-                   loading="lazy">
-            </p>
-            <p class="plant-card__badge" data-light="bright">Світло: яскраве</p>
-            <p class="plant-card__meta">Максимальна висота: до 25 см</p>
-            <p class="plant-card__meta">Пересадка: <time datetime="2027-04">квітень</time></p>
-            <p class="plant-card__text">Компактний сукулент для сонячного підвіконня. Поливати лише після просихання ґрунту.</p>
-            <div class="plant-card__footer">
-              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="14">14 днів</data></p>
-              <p class="plant-card__pet" data-pet-safe="true">Безпечна для тварин: так</p>
-            </div>
-          </article>
-        </li>
-      </ul>
-    </section>
+      <ul class="catalog-list" aria-label="Список рослин"></ul>
  
-    <article id="about" class="about" aria-labelledby="about-title">
-      <h2 class="about__title" id="about-title">Про мене</h2>
-      <p class="about__media">
-        <img class="about__photo" src="images/avatar.jpg" width="220" height="300"
-             alt="Фото автора — Чирва Данііл"
-             title="Чирва Данііл"
-             loading="lazy">
-      </p>
-      <h3 class="about__subtitle">Навчання</h3>
-      <p>Я студент групи ІН-42/1 Сумського державного університету. Вивчаю веброзробку: HTML, CSS та JavaScript.</p>
-      <h3 class="about__subtitle">Інтереси</h3>
-      <p>Мені подобається створювати інтерактивні вебдодатки, а цей каталог буду розвивати протягом семестру.</p>
-    </article>
-  </main>
+      <noscript>
+        <p class="catalog__noscript">Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб переглянути рослини.</p>
+      </noscript>
  
-  <aside class="facts" aria-labelledby="facts-title">
-    <h2 class="facts__title" id="facts-title">Цікаві факти</h2>
-    <ul class="facts__list">
-      <li>Калатея ввечері піднімає листя вгору, тому її називають «молитовною рослиною».</li>
-      <li>Сукуленти запасають воду в листі й можуть тижнями обходитися без поливу.</li>
-      <li>Хлорофітум вважається однією з найкращих рослин для очищення повітря.</li>
-    </ul>
+      <template id="card-template">
+        <li class="catalog-list__item">
+          <article class="plant-card">
+            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html"></a></h2>
+            <p class="plant-card__media">
+              <img class="plant-card__image" sizes="(max-width: 600px) 320px, 800px"
+                   width="320" height="240" alt="" loading="lazy">
+            </p>
+            <p class="plant-card__badge"></p>
+            <p class="plant-card__meta">Максимальна висота: до <span class="plant-card__height"></span></p>
+            <p class="plant-card__meta">Пересадка: <time class="plant-card__repot"></time></p>
+            <p class="plant-card__text"></p>
+            <div class="plant-card__footer">
+              <p class="plant-card__water">Полив: раз на <data class="plant-card__number"></data></p>
+              <p class="plant-card__pet"></p>
+            </div>
+          </article>
+        </li>
+      </template>
   </aside>
  
   <footer class="site-footer" id="contacts">

@@ -1361,7 +1361,27 @@
   }
 }
  
-/* ---------- 16. Допоміжні класи ---------- */
+/* ---------- 16. ЛР8: порожній стан каталогу ---------- */
+@layer components {
+ 
+  /* порожній стан займає всю ширину сітки */
+  .catalog-list__empty {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding: var(--space-l);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-m);
+    text-align: center;
+  }
+ 
+  .catalog__noscript {
+    padding: var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-m);
+  }
+}
+ 
+/* ---------- 17. Допоміжні класи ---------- */
 @layer utilities {
   .visually-hidden {
     position: absolute;
