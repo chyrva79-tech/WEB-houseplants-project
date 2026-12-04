@@ -35,6 +35,8 @@
       </form>
     </search>
  
+    <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 рослин</p>
+ 
     <p class="site-header__owner">Чирва Данііл, група ІН-42/1. Мій каталог кімнатних рослин з порадами щодо догляду.</p>
   </header>
  
@@ -85,6 +87,11 @@
             <p class="plant-card__meta">Максимальна висота: до <span class="plant-card__height"></span></p>
             <p class="plant-card__meta">Пересадка: <time class="plant-card__repot"></time></p>
             <p class="plant-card__text"></p>
+            <div class="plant-card__actions">
+              <button type="button" class="button button--secondary plant-card__action" data-action="favorite" aria-pressed="false">У вибране</button>
+              <button type="button" class="button button--secondary plant-card__action" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+              <p class="plant-card__description" hidden></p>
+            </div>
             <div class="plant-card__footer">
               <p class="plant-card__water">Полив: раз на <data class="plant-card__number"></data></p>
               <p class="plant-card__pet"></p>

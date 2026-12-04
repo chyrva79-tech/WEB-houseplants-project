@@ -15,6 +15,7 @@ export function createCard(plant, template) {
   const fragment = template.content.cloneNode(true);
   const item = fragment.firstElementChild;
   const card = item.querySelector('.plant-card');
+  const descriptionId = `description-${plant.id}`;
  
   card.dataset.id = plant.id;
   card.dataset.light = plant.light;
@@ -40,6 +41,13 @@ export function createCard(plant, template) {
   repot.textContent = formatMonth(plant.repotMonth).toLowerCase();
  
   card.querySelector('.plant-card__text').textContent = plant.summary;
+ 
+  const description = card.querySelector('.plant-card__description');
+  description.id = descriptionId;
+  description.textContent = plant.description;
+ 
+  const toggle = card.querySelector('[data-action="toggle-description"]');
+  toggle.setAttribute('aria-controls', descriptionId);
  
   const water = card.querySelector('.plant-card__number');
   water.value = String(plant.watering);

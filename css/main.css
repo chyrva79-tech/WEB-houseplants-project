@@ -1263,10 +1263,10 @@
     list-style: none;
   }
  
-  /* 7 частин картки = 7 рядків сітки, відступ між рядами карток – нижній margin */
+  /* 8 частин картки = 8 рядків сітки, відступ між рядами карток – нижній margin */
   .catalog-list__item {
     display: grid;
-    grid-row: span 7;
+    grid-row: span 8;
     grid-template-rows: subgrid;
     margin-block-end: var(--space-l);
   }
@@ -1361,8 +1361,47 @@
   }
 }
  
-/* ---------- 16. ЛР8: порожній стан каталогу ---------- */
+/* ---------- 16. ЛР8: динамічні картки й дії ---------- */
 @layer components {
+ 
+  /* кнопки дій і розгорнутий опис в одному блоці картки */
+  .plant-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-end: var(--space-m);
+  }
+ 
+  .plant-card__action {
+    margin: 0;
+    padding: var(--space-xs) var(--space-m);
+    font-size: 0.9rem;
+  }
+ 
+  /* стан кнопки береться з aria-pressed, а не з окремого класу */
+  .plant-card__action[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+ 
+  .plant-card__action[aria-pressed="true"]::before {
+    content: "✔ ";
+  }
+ 
+  .plant-card__description {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+ 
+  /* лічильник вибраного в шапці */
+  .site-header__favorites {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
  
   /* порожній стан займає всю ширину сітки */
   .catalog-list__empty {
@@ -1374,6 +1413,11 @@
     text-align: center;
   }
  
+  /* сторінка, коли рослину за id не знайдено */
+  .not-found {
+    padding-block: var(--space-l);
+  }
+ 
   .catalog__noscript {
     padding: var(--space-m);
     border: 1px dashed var(--color-border);
@@ -1383,6 +1427,11 @@
  
 /* ---------- 17. Допоміжні класи ---------- */
 @layer utilities {
+  /* hidden має перемагати display компонентів */
+  [hidden] {
+    display: none;
+  }
+ 
   .visually-hidden {
     position: absolute;
     inline-size: 1px;
