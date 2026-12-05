@@ -85,7 +85,7 @@
             </p>
             <p class="plant-card__badge"></p>
             <p class="plant-card__meta">Максимальна висота: до <span class="plant-card__height"></span></p>
-            <p class="plant-card__meta">Пересадка: <time class="plant-card__repot"></time></p>
+            <p class="plant-card__meta">Пересадка: <time class="plant-card__repot" datetime="2027-01"></time></p>
             <p class="plant-card__text"></p>
             <div class="plant-card__actions">
               <button type="button" class="button button--secondary plant-card__action" data-action="favorite" aria-pressed="false">У вибране</button>
@@ -93,12 +93,36 @@
               <p class="plant-card__description" hidden></p>
             </div>
             <div class="plant-card__footer">
-              <p class="plant-card__water">Полив: раз на <data class="plant-card__number"></data></p>
+              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="0"></data></p>
               <p class="plant-card__pet"></p>
             </div>
           </article>
         </li>
       </template>
+    </section>
+ 
+    <article id="about" class="about" aria-labelledby="about-title">
+      <h2 class="about__title" id="about-title">Про мене</h2>
+      <p class="about__media">
+        <img class="about__photo" src="images/avatar.jpg" width="220" height="300"
+             alt="Фото автора — Чирва Данііл"
+             title="Чирва Данііл"
+             loading="lazy">
+      </p>
+      <h3 class="about__subtitle">Навчання</h3>
+      <p>Я студент групи ІН-42/1 Сумського державного університету. Вивчаю веброзробку: HTML, CSS та JavaScript.</p>
+      <h3 class="about__subtitle">Інтереси</h3>
+      <p>Мені подобається створювати інтерактивні вебдодатки, а цей каталог буду розвивати протягом семестру.</p>
+    </article>
+  </main>
+ 
+  <aside class="facts" aria-labelledby="facts-title">
+    <h2 class="facts__title" id="facts-title">Цікаві факти</h2>
+    <ul class="facts__list">
+      <li>Калатея ввечері піднімає листя вгору, тому її називають «молитовною рослиною».</li>
+      <li>Сукуленти запасають воду в листі й можуть тижнями обходитися без поливу.</li>
+      <li>Хлорофітум вважається однією з найкращих рослин для очищення повітря.</li>
+    </ul>
   </aside>
  
   <footer class="site-footer" id="contacts">
