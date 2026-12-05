@@ -3,6 +3,7 @@
 const LOCALE = 'uk-UA';
  
 const monthFormat = new Intl.DateTimeFormat(LOCALE, { month: 'long', timeZone: 'UTC' });
+const averageFormat = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
 const pluralRules = new Intl.PluralRules(LOCALE);
  
 const LIGHT_LABELS = {
@@ -65,5 +66,13 @@ export function buildDetailsUrl(id, baseHref) {
   const url = new URL('details.html', baseHref);
   url.searchParams.set('id', id);
   return url.href;
+}
+ 
+export function formatAverageDays(days) {
+  return `${averageFormat.format(days)} дн.`;
+}
+ 
+export function formatResultsCount(count) {
+  return `Знайдено ${count} ${pluralize(count, PLANT_FORMS)}`;
 }
  
