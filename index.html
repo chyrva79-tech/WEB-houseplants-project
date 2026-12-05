@@ -27,14 +27,6 @@
       </ul>
     </nav>
  
-    <search class="search">
-      <form class="search__form" action="index.html" method="get">
-        <label class="search__label" for="search">Пошук рослини</label>
-        <input class="search__input" id="search" name="q" type="search" placeholder="Назва рослини..." maxlength="80">
-        <button class="button button--primary" type="submit">Знайти</button>
-      </form>
-    </search>
- 
     <p class="site-header__favorites" id="favorites-counter" aria-live="polite">У вибраному 0 рослин</p>
  
     <p class="site-header__owner">Чирва Данііл, група ІН-42/1. Мій каталог кімнатних рослин з порадами щодо догляду.</p>
@@ -56,18 +48,33 @@
         </fieldset>
  
         <p class="filters__field">
+          <label class="filters__label" for="query">Пошук</label>
+          <input class="filters__control" id="query" name="query" type="search" maxlength="80"
+                 placeholder="Назва або опис рослини">
+        </p>
+ 
+        <p class="filters__field">
           <label class="filters__label" for="sort">Сортувати</label>
           <select class="filters__control" id="sort" name="sort">
             <option value="name" selected>за назвою</option>
             <option value="water-asc">за поливом: спочатку частіше</option>
             <option value="water-desc">за поливом: спочатку рідше</option>
+            <option value="height-desc">за висотою: спочатку вищі</option>
           </select>
         </p>
  
         <p class="filters__actions">
           <button class="button button--secondary" type="submit">Застосувати</button>
+          <button class="button button--secondary" type="reset">Скинути</button>
         </p>
       </form>
+ 
+      <section class="stats" aria-labelledby="stats-title">
+        <h2 class="stats__title" id="stats-title">Статистика відібраних рослин</h2>
+        <dl class="stats__list"></dl>
+      </section>
+ 
+      <p class="catalog__status" id="results-status" aria-live="polite">Знайдено 12 рослин</p>
  
       <ul class="catalog-list" aria-label="Список рослин"></ul>
  

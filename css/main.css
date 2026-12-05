@@ -1425,7 +1425,75 @@
   }
 }
  
-/* ---------- 17. Допоміжні класи ---------- */
+/* ---------- 17. ЛР9: фільтри, статистика, підсвічування ---------- */
+@layer components {
+ 
+  /* лічильник вибраного стає останнім у рядку, бо пошук переїхав у фільтри */
+  .site-header__favorites {
+    margin-inline-start: auto;
+  }
+ 
+  /* панель статистики: стільки колонок, скільки вміститься */
+  .stats {
+    margin-block-end: var(--space-l);
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+ 
+  .stats__title {
+    margin-block: 0 var(--space-s);
+    font-size: 1.1rem;
+  }
+ 
+  .stats__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-xs) var(--space-m);
+    margin: 0;
+  }
+ 
+  .stats__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-xs);
+    align-items: baseline;
+  }
+ 
+  .stats__term {
+    color: var(--color-text-muted);
+  }
+ 
+  .stats__term::after {
+    content: ":";
+  }
+ 
+  .stats__value {
+    margin: 0;
+    font-weight: 600;
+  }
+ 
+  /* рядок із кількістю знайдених рослин читають і програми читання з екрана */
+  .catalog__status {
+    margin-block: 0 var(--space-m);
+    color: var(--color-text-muted);
+  }
+ 
+  /* збіг у назві картки */
+  mark {
+    padding-inline: 0.1em;
+    border-radius: var(--radius-s);
+    background-color: #ffe9a8;
+    color: inherit;
+  }
+ 
+  .catalog-list__empty-text {
+    margin-block: 0 var(--space-m);
+  }
+}
+ 
+/* ---------- 18. Допоміжні класи ---------- */
 @layer utilities {
   /* hidden має перемагати display компонентів */
   [hidden] {
