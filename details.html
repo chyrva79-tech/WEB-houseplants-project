@@ -8,6 +8,7 @@
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
   <script type="module" src="js/details-page.js"></script>
+  <script type="module" src="js/feedback.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -107,22 +108,47 @@
         <h2 id="review-title">Відгук</h2>
         <p>Розкажіть, як вам доглядати за цією рослиною. Поля з позначкою «обов’язково» потрібно заповнити.</p>
         <form class="form" id="review-form" action="details.html" method="get">
+          <div class="error-summary" id="review-form-summary" tabindex="-1" hidden></div>
+ 
           <fieldset class="form__group">
             <legend class="form__legend">Контактні дані</legend>
             <p class="form__field">
               <label class="form__label" for="review-name">Ім’я</label>
-              <input class="form__control" id="review-name" name="authorName" type="text" maxlength="50" autocomplete="name">
+              <input class="form__control" id="review-name" name="authorName" type="text" maxlength="50" autocomplete="name" aria-describedby="authorName-error">
             </p>
+            <p class="form__error" id="authorName-error"></p>
             <p class="form__field">
               <label class="form__label" for="review-email">Електронна пошта (обов’язково)</label>
-              <input class="form__control" id="review-email" name="email" type="email" required maxlength="100" autocomplete="email">
+              <input class="form__control" id="review-email" name="email" type="email" required maxlength="100" autocomplete="email" aria-describedby="email-error">
             </p>
+            <p class="form__error" id="email-error"></p>
             <p class="form__field">
               <label class="form__label" for="review-phone">Телефон</label>
               <input class="form__control" id="review-phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}"
-                     aria-describedby="review-phone-hint">
+                     aria-describedby="review-phone-hint phone-error">
             </p>
             <p class="form__hint" id="review-phone-hint">Необов’язково. Формат: +380 і 9 цифр без пробілів, наприклад +380501234567.</p>
+            <p class="form__error" id="phone-error"></p>
+          </fieldset>
+ 
+          <fieldset class="form__group">
+            <legend class="form__legend">Ваш досвід із рослиною</legend>
+ 
+            <p class="form__field">
+              <label class="form__label" for="review-owned">Коли з’явилася рослина</label>
+              <input class="form__control" id="review-owned" name="ownedSince" type="date" max="2026-12-31"
+                     aria-describedby="review-owned-hint ownedSince-error">
+            </p>
+            <p class="form__hint" id="review-owned-hint">Необов’язково. Дата не може бути в майбутньому.</p>
+            <p class="form__error" id="ownedSince-error"></p>
+ 
+            <p class="form__field">
+              <label class="form__label" for="review-repotted">Остання пересадка</label>
+              <input class="form__control" id="review-repotted" name="repottedAt" type="date" max="2026-12-31"
+                     aria-describedby="review-repotted-hint repottedAt-error">
+            </p>
+            <p class="form__hint" id="review-repotted-hint">Необов’язково. Не раніше, ніж рослина з’явилася.</p>
+            <p class="form__error" id="repottedAt-error"></p>
           </fieldset>
  
           <fieldset class="form__group">
@@ -134,6 +160,7 @@
               <label class="form__choice"><input class="form__radio" type="radio" name="rating" value="4"> 4</label>
               <label class="form__choice"><input class="form__radio" type="radio" name="rating" value="5"> 5</label>
             </p>
+            <p class="form__error" id="rating-error"></p>
           </fieldset>
  
           <p class="form__field">
@@ -151,19 +178,23 @@
           <p class="form__field">
             <label class="form__label" for="review-comment">Коментар (обов’язково)</label>
             <textarea class="form__control" id="review-comment" name="comment" required minlength="20" maxlength="1000" rows="5" cols="50"
-                      aria-describedby="review-comment-hint"></textarea>
+                      aria-describedby="review-comment-hint comment-error"></textarea>
           </p>
           <p class="form__hint" id="review-comment-hint">Від 20 до 1000 символів.</p>
+            <p class="form__error" id="comment-error"></p>
  
           <p class="form__check">
-            <input class="form__checkbox" id="review-agree" name="agree" type="checkbox" value="yes" required>
+            <input class="form__checkbox" id="review-agree" name="agree" type="checkbox" value="yes" required aria-describedby="agree-error">
             <label class="form__check-label" for="review-agree">Погоджуюся з правилами публікації відгуків (обов’язково)</label>
           </p>
+            <p class="form__error" id="agree-error"></p>
  
           <p class="form__actions">
             <button class="button button--primary" type="submit">Надіслати відгук</button>
           </p>
         </form>
+ 
+        <p class="form__status" id="review-status" aria-live="polite"></p>
       </section>
  
       <p class="back-link"><a href="index.html">Повернутися до каталогу</a></p>

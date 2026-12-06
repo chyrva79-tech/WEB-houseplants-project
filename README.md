@@ -102,3 +102,16 @@ WEB-houseplants-project/
 - вибране зберігається в наборі `Set` і не губиться після фільтрації;
 - у каталозі 12 рослин.
  
+## Лабораторна робота №10
+ 
+Перевірка форм засобами Constraint Validation API:
+ 
+- `js/messages.js` – власні тексти замість стандартних повідомлень браузера, межі беруться з атрибутів поля;
+- `js/validators.js` – правила як чисті функції (`minTrimmedLength`, `validateTitleUnique`, `validateNotInFuture`, `validateAtLeastOne`, `validateToxicNote`, `validateAfterOwned`) і набори правил для обох форм;
+- `js/form-validation.js` – перевірка полів і груп, показ помилок через `aria-invalid` і `aria-describedby`, зведення помилок із посиланнями на поля;
+- `js/form-timing.js` – момент перевірки: після втрати фокуса, під час виправлення, при зміні прапорців і при надсиланні; `novalidate` ставиться зі скрипту;
+- `js/form-data.js` – `FormData` у об’єкт моделі й заповнення форми з об’єкта;
+- `js/admin-page.js`, `js/admin-edit-page.js`, `js/feedback.js` – точки входу трьох форм;
+- `js/admin-table.js` – таблиця адміністратора будується з того самого масиву, що й каталог;
+- у даних з’явилися поля `plantCode`, `addedAt` і `toxicNote`, форми отримали групу місяців пересадки й поле пояснення небезпеки.
+ 
