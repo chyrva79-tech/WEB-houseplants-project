@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Редагування: Калатея – Зелений дім</title>
-  <meta name="description" content="Навчальна форма редагування рослини каталогу: калатея.">
+  <meta name="description" content="Навчальна форма редагування рослини каталогу кімнатних рослин.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/admin-edit-page.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -41,60 +42,88 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="admin.html">Адміністрування</a></li>
-        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="admin-edit.html" aria-current="page">Редагування: Калатея</a></li>
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="admin-edit.html" aria-current="page">Редагування рослини</a></li>
       </ol>
     </nav>
  
     <h1 class="page__title">Редагування рослини</h1>
-    <p class="page__lead">Форма заповнена поточними даними калатеї. Кнопка «Скасувати зміни» повертає саме ці значення.</p>
+    <p class="page__lead admin-edit__intro">Форма заповнюється поточними даними рослини за параметром адреси. Кнопка «Скасувати зміни» повертає саме ці значення.</p>
  
     <form class="form" id="edit-form" action="admin-edit.html" method="get" autocomplete="off">
-      <input type="hidden" name="id" value="4">
+      <input type="hidden" name="id" value="">
+      <div class="error-summary" id="plant-form-summary" tabindex="-1" hidden></div>
+ 
       <fieldset class="form__group">
         <legend class="form__legend">Основні дані</legend>
  
         <p class="form__field">
           <label class="form__label" for="edit-form-title">Назва рослини</label>
-          <input class="form__control" id="edit-form-title" name="title" type="text" required minlength="2" maxlength="60" value="Калатея"
-                 aria-describedby="edit-form-title-hint">
+          <input class="form__control" id="edit-form-title" name="title" type="text" required minlength="2" maxlength="60"
+                 aria-describedby="edit-form-title-hint title-error">
         </p>
         <p class="form__hint" id="edit-form-title-hint">Від 2 до 60 символів, наприклад «Монстера».</p>
+        <p class="form__error" id="title-error"></p>
  
         <p class="form__field">
           <label class="form__label" for="edit-form-code">Код рослини</label>
-          <input class="form__control" id="edit-form-code" name="plantCode" type="text" required pattern="[A-Z]{3}-[0-9]{3}" maxlength="7" value="CAL-004"
-                 aria-describedby="edit-form-code-hint">
+          <input class="form__control" id="edit-form-code" name="plantCode" type="text" required pattern="[A-Z]{3}-[0-9]{3}" maxlength="7"
+                 aria-describedby="edit-form-code-hint plantCode-error">
         </p>
         <p class="form__hint" id="edit-form-code-hint">Три великі латинські літери, дефіс і три цифри, наприклад MON-001.</p>
+        <p class="form__error" id="plantCode-error"></p>
  
         <p class="form__field">
           <label class="form__label" for="edit-form-light">Вимоги до світла</label>
-          <select class="form__control" id="edit-form-light" name="light" required>
+          <select class="form__control" id="edit-form-light" name="light" required aria-describedby="light-error">
             <option value="">Оберіть варіант</option>
             <option value="bright">Яскраве світло</option>
             <option value="diffused">Розсіяне світло</option>
-            <option value="shade" selected>Півтінь</option>
+            <option value="shade">Півтінь</option>
           </select>
         </p>
+        <p class="form__error" id="light-error"></p>
  
         <p class="form__field">
           <label class="form__label" for="edit-form-water">Частота поливу, днів</label>
-          <input class="form__control" id="edit-form-water" name="waterDays" type="number" required min="1" max="60" step="1" value="4"
-                 aria-describedby="edit-form-water-hint">
+          <input class="form__control" id="edit-form-water" name="waterDays" type="number" required min="1" max="60" step="1"
+                 aria-describedby="edit-form-water-hint waterDays-error">
         </p>
         <p class="form__hint" id="edit-form-water-hint">Ціле число від 1 до 60: раз на скільки днів поливати рослину.</p>
+        <p class="form__error" id="waterDays-error"></p>
  
         <p class="form__field">
           <label class="form__label" for="edit-form-height">Максимальна висота, см</label>
-          <input class="form__control" id="edit-form-height" name="maxHeight" type="number" min="5" max="1000" step="5" value="80"
-                 aria-describedby="edit-form-height-hint">
+          <input class="form__control" id="edit-form-height" name="maxHeight" type="number" min="5" max="1000" step="5"
+                 aria-describedby="edit-form-height-hint maxHeight-error">
         </p>
         <p class="form__hint" id="edit-form-height-hint">Необов’язково. Від 5 до 1000 см із кроком 5 см.</p>
+        <p class="form__error" id="maxHeight-error"></p>
  
         <p class="form__field">
           <label class="form__label" for="edit-form-added">Дата додавання до каталогу</label>
-          <input class="form__control" id="edit-form-added" name="addedAt" type="date" required min="2026-01-01" max="2026-12-31" value="2026-11-15">
+          <input class="form__control" id="edit-form-added" name="addedAt" type="date" required min="2026-01-01" max="2026-12-31" aria-describedby="addedAt-error">
         </p>
+        <p class="form__error" id="addedAt-error"></p>
+      </fieldset>
+ 
+      <fieldset class="form__group">
+        <legend class="form__legend">Місяці, придатні для пересадки</legend>
+        <div class="form__choices form__choices--months">
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="1"> січень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="2"> лютий</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="3"> березень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="4"> квітень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="5"> травень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="6"> червень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="7"> липень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="8"> серпень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="9"> вересень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="10"> жовтень</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="11"> листопад</label>
+            <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="12"> грудень</label>
+        </div>
+        <p class="form__hint" id="edit-form-months-hint">Позначте щонайменше один місяць.</p>
+        <p class="form__error" id="repotMonths-error"></p>
       </fieldset>
  
       <fieldset class="form__group">
@@ -102,22 +131,32 @@
  
         <p class="form__field">
           <label class="form__label" for="edit-form-image">Посилання на фото</label>
-          <input class="form__control" id="edit-form-image" name="image" type="url" maxlength="2048" value="https://chyrva79-tech.github.io/WEB-houseplants-project/images/calathea-800w.jpg"
-                 aria-describedby="edit-form-image-hint">
+          <input class="form__control" id="edit-form-image" name="image" type="url" maxlength="2048"
+                 aria-describedby="edit-form-image-hint image-error">
         </p>
         <p class="form__hint" id="edit-form-image-hint">Необов’язково. Повна адреса, що починається з https://.</p>
+        <p class="form__error" id="image-error"></p>
  
         <p class="form__field">
           <label class="form__label" for="edit-form-description">Опис догляду</label>
           <textarea class="form__control" id="edit-form-description" name="description" required minlength="10" maxlength="500" rows="4" cols="50"
-                    aria-describedby="edit-form-description-hint">Рослина з яскравим візерунком на листі, яке ввечері піднімається вгору. Потребує півтіні, м’якої води та високої вологості повітря.</textarea>
+                    aria-describedby="edit-form-description-hint description-error"></textarea>
         </p>
         <p class="form__hint" id="edit-form-description-hint">Від 10 до 500 символів.</p>
+        <p class="form__error" id="description-error"></p>
  
         <p class="form__check">
-          <input class="form__checkbox" id="edit-form-pet-safe" name="petSafe" type="checkbox" value="true" checked>
+          <input class="form__checkbox" id="edit-form-pet-safe" name="petSafe" type="checkbox" value="true">
           <label class="form__check-label" for="edit-form-pet-safe">Безпечна для котів і собак</label>
         </p>
+ 
+        <p class="form__field">
+          <label class="form__label" for="edit-form-toxic">Чим небезпечна для тварин</label>
+          <input class="form__control" id="edit-form-toxic" name="toxicNote" type="text" maxlength="120"
+                 aria-describedby="edit-form-toxic-hint toxicNote-error">
+        </p>
+        <p class="form__hint" id="edit-form-toxic-hint">Заповнюють, коли прапорець «Безпечна для котів і собак» знято.</p>
+        <p class="form__error" id="toxicNote-error"></p>
       </fieldset>
  
       <p class="form__actions">
@@ -125,6 +164,13 @@
         <button class="button button--secondary" type="reset">Скасувати зміни</button>
       </p>
     </form>
+ 
+    <p class="form__status" id="form-status" aria-live="polite"></p>
+ 
+    <section class="preview" id="preview" aria-labelledby="preview-title" hidden>
+      <h3 id="preview-title">Оновлений об’єкт моделі</h3>
+      <pre class="preview__json" id="preview-json"></pre>
+    </section>
  
     <p class="back-link"><a href="admin.html">Повернутися до адміністрування</a></p>
   </main>

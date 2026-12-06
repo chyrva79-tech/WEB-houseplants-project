@@ -7,6 +7,7 @@
   <meta name="description" content="Навчальна сторінка адміністрування каталогу кімнатних рослин: список рослин і форма додавання.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/admin-page.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -55,80 +56,7 @@
               <th scope="col">Дії</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Монстера</th>
-              <td>розсіяне світло</td>
-              <td class="data-table__num"><data value="7">7</data></td>
-              <td class="data-table__pet" data-pet-safe="false">ні</td>
-              <td>
-                <p class="data-table__actions">
-                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Монстера</span></a>
-                  <a class="button button--secondary" href="details.html?id=monstera">Переглянути<span class="visually-hidden"> Монстера</span></a>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Сансев'єрія</th>
-              <td>півтінь</td>
-              <td class="data-table__num"><data value="14">14</data></td>
-              <td class="data-table__pet" data-pet-safe="false">ні</td>
-              <td>
-                <p class="data-table__actions">
-                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Сансев'єрія</span></a>
-                  <a class="button button--secondary" href="details.html?id=sansevieria">Переглянути<span class="visually-hidden"> Сансев'єрія</span></a>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Хлорофітум</th>
-              <td>розсіяне світло</td>
-              <td class="data-table__num"><data value="5">5</data></td>
-              <td class="data-table__pet" data-pet-safe="true">так</td>
-              <td>
-                <p class="data-table__actions">
-                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Хлорофітум</span></a>
-                  <a class="button button--secondary" href="details.html?id=chlorophytum">Переглянути<span class="visually-hidden"> Хлорофітум</span></a>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Калатея</th>
-              <td>півтінь</td>
-              <td class="data-table__num"><data value="4">4</data></td>
-              <td class="data-table__pet" data-pet-safe="true">так</td>
-              <td>
-                <p class="data-table__actions">
-                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Калатея</span></a>
-                  <a class="button button--secondary" href="details.html?id=calathea">Переглянути<span class="visually-hidden"> Калатея</span></a>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Фікус Бенджаміна</th>
-              <td>яскраве світло</td>
-              <td class="data-table__num"><data value="7">7</data></td>
-              <td class="data-table__pet" data-pet-safe="false">ні</td>
-              <td>
-                <p class="data-table__actions">
-                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Фікус Бенджаміна</span></a>
-                  <a class="button button--secondary" href="details.html?id=ficus">Переглянути<span class="visually-hidden"> Фікус Бенджаміна</span></a>
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Ехеверія</th>
-              <td>яскраве світло</td>
-              <td class="data-table__num"><data value="14">14</data></td>
-              <td class="data-table__pet" data-pet-safe="true">так</td>
-              <td>
-                <p class="data-table__actions">
-                  <a class="button button--secondary" href="admin-edit.html">Редагувати<span class="visually-hidden"> Ехеверія</span></a>
-                  <a class="button button--secondary" href="details.html?id=echeveria">Переглянути<span class="visually-hidden"> Ехеверія</span></a>
-                </p>
-              </td>
-            </tr>
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
     </section>
@@ -136,51 +64,79 @@
     <section id="add" aria-labelledby="add-title">
       <h2 id="add-title">Додати рослину</h2>
       <form class="form" id="plant-form" action="admin.html" method="get" autocomplete="off">
+        <div class="error-summary" id="plant-form-summary" tabindex="-1" hidden></div>
+ 
         <fieldset class="form__group">
           <legend class="form__legend">Основні дані</legend>
  
           <p class="form__field">
             <label class="form__label" for="plant-form-title">Назва рослини</label>
             <input class="form__control" id="plant-form-title" name="title" type="text" required minlength="2" maxlength="60"
-                   aria-describedby="plant-form-title-hint">
+                   aria-describedby="plant-form-title-hint title-error">
           </p>
           <p class="form__hint" id="plant-form-title-hint">Від 2 до 60 символів, наприклад «Монстера».</p>
+          <p class="form__error" id="title-error"></p>
  
           <p class="form__field">
             <label class="form__label" for="plant-form-code">Код рослини</label>
             <input class="form__control" id="plant-form-code" name="plantCode" type="text" required pattern="[A-Z]{3}-[0-9]{3}" maxlength="7"
-                   aria-describedby="plant-form-code-hint">
+                   aria-describedby="plant-form-code-hint plantCode-error">
           </p>
           <p class="form__hint" id="plant-form-code-hint">Три великі латинські літери, дефіс і три цифри, наприклад MON-001.</p>
+          <p class="form__error" id="plantCode-error"></p>
  
           <p class="form__field">
             <label class="form__label" for="plant-form-light">Вимоги до світла</label>
-            <select class="form__control" id="plant-form-light" name="light" required>
+            <select class="form__control" id="plant-form-light" name="light" required aria-describedby="light-error">
               <option value="" selected>Оберіть варіант</option>
               <option value="bright">Яскраве світло</option>
               <option value="diffused">Розсіяне світло</option>
               <option value="shade">Півтінь</option>
             </select>
           </p>
+          <p class="form__error" id="light-error"></p>
  
           <p class="form__field">
             <label class="form__label" for="plant-form-water">Частота поливу, днів</label>
             <input class="form__control" id="plant-form-water" name="waterDays" type="number" required min="1" max="60" step="1"
-                   aria-describedby="plant-form-water-hint">
+                   aria-describedby="plant-form-water-hint waterDays-error">
           </p>
           <p class="form__hint" id="plant-form-water-hint">Ціле число від 1 до 60: раз на скільки днів поливати рослину.</p>
+          <p class="form__error" id="waterDays-error"></p>
  
           <p class="form__field">
             <label class="form__label" for="plant-form-height">Максимальна висота, см</label>
             <input class="form__control" id="plant-form-height" name="maxHeight" type="number" min="5" max="1000" step="5"
-                   aria-describedby="plant-form-height-hint">
+                   aria-describedby="plant-form-height-hint maxHeight-error">
           </p>
           <p class="form__hint" id="plant-form-height-hint">Необов’язково. Від 5 до 1000 см із кроком 5 см.</p>
+          <p class="form__error" id="maxHeight-error"></p>
  
           <p class="form__field">
             <label class="form__label" for="plant-form-added">Дата додавання до каталогу</label>
-            <input class="form__control" id="plant-form-added" name="addedAt" type="date" required min="2026-01-01" max="2026-12-31">
+            <input class="form__control" id="plant-form-added" name="addedAt" type="date" required min="2026-01-01" max="2026-12-31" aria-describedby="addedAt-error">
           </p>
+          <p class="form__error" id="addedAt-error"></p>
+        </fieldset>
+ 
+        <fieldset class="form__group">
+          <legend class="form__legend">Місяці, придатні для пересадки</legend>
+          <div class="form__choices form__choices--months">
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="1"> січень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="2"> лютий</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="3"> березень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="4"> квітень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="5"> травень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="6"> червень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="7"> липень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="8"> серпень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="9"> вересень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="10"> жовтень</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="11"> листопад</label>
+              <label class="form__choice"><input class="form__checkbox" type="checkbox" name="repotMonths" value="12"> грудень</label>
+          </div>
+          <p class="form__hint" id="plant-form-months-hint">Позначте щонайменше один місяць.</p>
+          <p class="form__error" id="repotMonths-error"></p>
         </fieldset>
  
         <fieldset class="form__group">
@@ -189,21 +145,31 @@
           <p class="form__field">
             <label class="form__label" for="plant-form-image">Посилання на фото</label>
             <input class="form__control" id="plant-form-image" name="image" type="url" maxlength="2048"
-                   aria-describedby="plant-form-image-hint">
+                   aria-describedby="plant-form-image-hint image-error">
           </p>
           <p class="form__hint" id="plant-form-image-hint">Необов’язково. Повна адреса, що починається з https://.</p>
+          <p class="form__error" id="image-error"></p>
  
           <p class="form__field">
             <label class="form__label" for="plant-form-description">Опис догляду</label>
             <textarea class="form__control" id="plant-form-description" name="description" required minlength="10" maxlength="500" rows="4" cols="50"
-                      aria-describedby="plant-form-description-hint"></textarea>
+                      aria-describedby="plant-form-description-hint description-error"></textarea>
           </p>
           <p class="form__hint" id="plant-form-description-hint">Від 10 до 500 символів.</p>
+          <p class="form__error" id="description-error"></p>
  
           <p class="form__check">
             <input class="form__checkbox" id="plant-form-pet-safe" name="petSafe" type="checkbox" value="true">
             <label class="form__check-label" for="plant-form-pet-safe">Безпечна для котів і собак</label>
           </p>
+ 
+          <p class="form__field">
+            <label class="form__label" for="plant-form-toxic">Чим небезпечна для тварин</label>
+            <input class="form__control" id="plant-form-toxic" name="toxicNote" type="text" maxlength="120"
+                   aria-describedby="plant-form-toxic-hint toxicNote-error">
+          </p>
+          <p class="form__hint" id="plant-form-toxic-hint">Заповнюють, коли прапорець «Безпечна для котів і собак» знято.</p>
+          <p class="form__error" id="toxicNote-error"></p>
         </fieldset>
  
         <p class="form__actions">
@@ -211,6 +177,40 @@
           <button class="button button--secondary" type="reset">Очистити</button>
         </p>
       </form>
+ 
+      <p class="form__status" id="form-status" aria-live="polite"></p>
+ 
+      <section class="preview" id="preview" aria-labelledby="preview-title" hidden>
+        <h3 id="preview-title">Попередній перегляд</h3>
+        <ul class="catalog-list preview__list" id="preview-list"></ul>
+        <h4>Об’єкт моделі у форматі JSON</h4>
+        <pre class="preview__json" id="preview-json"></pre>
+      </section>
+ 
+        <template id="card-template">
+          <li class="catalog-list__item">
+            <article class="plant-card">
+              <h2 class="plant-card__title"><a class="plant-card__link" href="details.html"></a></h2>
+              <p class="plant-card__media">
+                <img class="plant-card__image" sizes="(max-width: 600px) 320px, 800px"
+                     width="320" height="240" alt="" loading="lazy">
+              </p>
+              <p class="plant-card__badge"></p>
+              <p class="plant-card__meta">Максимальна висота: до <span class="plant-card__height"></span></p>
+              <p class="plant-card__meta">Пересадка: <time class="plant-card__repot" datetime="2027-01"></time></p>
+              <p class="plant-card__text"></p>
+              <div class="plant-card__actions">
+                <button type="button" class="button button--secondary plant-card__action" data-action="favorite" aria-pressed="false">У вибране</button>
+                <button type="button" class="button button--secondary plant-card__action" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+                <p class="plant-card__description" hidden></p>
+              </div>
+              <div class="plant-card__footer">
+                <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="0"></data></p>
+                <p class="plant-card__pet"></p>
+              </div>
+            </article>
+          </li>
+        </template>
     </section>
   </main>
  
