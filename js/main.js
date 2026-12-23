@@ -58,6 +58,7 @@ form.addEventListener('reset', () => {
     setState({ ...DEFAULT_STATE });
 });
 list.addEventListener('click', createCatalogClickHandler({
+    list,
     counter,
     favorites,
     onReset: () => form.reset(),
