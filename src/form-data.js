@@ -1,4 +1,3 @@
-// перетворення даних форми на об'єкт моделі й заповнення форми з об'єкта
  
 export function normalizeText(value) {
   return String(value ?? '').trim().replace(/\s+/g, ' ');
@@ -14,7 +13,6 @@ function numberOrNull(value) {
   return text === '' ? null : Number(text);
 }
  
-// FormData → об'єкт за словником полів з docs/model.md
 export function formDataToPlant(formData, { id }) {
   const repotMonths = formData.getAll('repotMonths').map(Number);
   const petSafe = formData.has('petSafe');
@@ -36,7 +34,7 @@ export function formDataToPlant(formData, { id }) {
     imageAlt: normalizeText(formData.get('title')),
     summary: normalizeText(formData.get('description')),
     description: normalizeText(formData.get('description')),
-    care: [],
+    careBySeason: null,
   };
 }
  
@@ -54,8 +52,6 @@ export function formDataToReview(formData) {
   };
 }
  
-// встановлює властивості полів, а не атрибути
-// відносний шлях до фото перетворюється на повну адресу, бо поле має type="url"
 export function fillForm(form, plant, baseHref) {
   const months = plant.repotMonths ?? [plant.repotMonth];
   form.elements.namedItem('id').value = plant.id;

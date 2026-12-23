@@ -1,5 +1,3 @@
-// дані каталогу «Зелений дім»
-// назви полів описані в docs/model.md, у модулі лише дані без логіки
 export const plants = [
     {
         id: 'monstera',
@@ -11,6 +9,7 @@ export const plants = [
         watering: 7,
         maxHeight: 300,
         repotMonth: 4,
+        repotMonths: [4],
         petSafe: false,
         toxicNote: 'Сік листя подразнює слизові оболонки котів і собак',
         summary: 'Велика ліана з декоративним листям. Любить вологе повітря та потребує опори для росту.',
@@ -18,12 +17,12 @@ export const plants = [
         image: 'images/monstera-800w.jpg',
         imageSmall: 'images/monstera-320w.jpg',
         imageAlt: 'Монстера з великим розрізаним листям у горщику',
-        care: [
-            { season: 'Весна', watering: 7, light: 'Розсіяне, біля східного вікна' },
-            { season: 'Літо', watering: 5, light: 'Розсіяне, притінення від прямого сонця' },
-            { season: 'Осінь', watering: 10, light: 'Розсіяне, ближче до вікна' },
-            { season: 'Зима', watering: 14, light: 'Максимум світла, за потреби фітолампа' },
-        ],
+        careBySeason: {
+            spring: { watering: 7, light: 'diffused', lightText: 'Розсіяне, біля східного вікна' },
+            summer: { watering: 5, light: 'diffused', lightText: 'Розсіяне, притінення від прямого сонця' },
+            autumn: { watering: 10, light: 'diffused', lightText: 'Розсіяне, ближче до вікна' },
+            winter: { watering: 14, light: 'bright', lightText: 'Максимум світла, за потреби фітолампа' },
+        },
     },
     {
         id: 'sansevieria',
@@ -35,6 +34,7 @@ export const plants = [
         watering: 14,
         maxHeight: 120,
         repotMonth: 3,
+        repotMonths: [3],
         petSafe: false,
         toxicNote: 'Листя містить сапоніни, небезпечні при жуванні',
         summary: 'Дуже витривала рослина для початківців. Переносить посуху та нестачу світла.',
@@ -42,12 +42,12 @@ export const plants = [
         image: 'images/sansevieria-800w.jpg',
         imageSmall: 'images/sansevieria-320w.jpg',
         imageAlt: 'Сансев’єрія з прямим смугастим листям',
-        care: [
-            { season: 'Весна', watering: 14, light: 'Півтінь або розсіяне світло' },
-            { season: 'Літо', watering: 10, light: 'Півтінь, без прямого сонця' },
-            { season: 'Осінь', watering: 18, light: 'Півтінь' },
-            { season: 'Зима', watering: 30, light: 'Прохолодна кімната, світло не обов’язкове' },
-        ],
+        careBySeason: {
+            spring: { watering: 14, light: 'shade', lightText: 'Півтінь або розсіяне світло' },
+            summer: { watering: 10, light: 'shade', lightText: 'Півтінь, без прямого сонця' },
+            autumn: { watering: 18, light: 'shade', lightText: 'Півтінь' },
+            winter: { watering: 30, light: 'shade', lightText: 'Прохолодна кімната, світло не обов’язкове' },
+        },
     },
     {
         id: 'chlorophytum',
@@ -59,6 +59,7 @@ export const plants = [
         watering: 5,
         maxHeight: 60,
         repotMonth: 4,
+        repotMonths: [4],
         petSafe: true,
         toxicNote: null,
         summary: 'Невибаглива рослина, яка добре очищає повітря і легко розмножується.',
@@ -66,12 +67,12 @@ export const plants = [
         image: 'images/chlorophytum-800w.jpg',
         imageSmall: 'images/chlorophytum-320w.jpg',
         imageAlt: 'Хлорофітум з довгим смугастим листям',
-        care: [
-            { season: 'Весна', watering: 5, light: 'Розсіяне світло' },
-            { season: 'Літо', watering: 4, light: 'Розсіяне, притінення опівдні' },
-            { season: 'Осінь', watering: 7, light: 'Розсіяне світло' },
-            { season: 'Зима', watering: 10, light: 'Світле місце, подалі від батарей' },
-        ],
+        careBySeason: {
+            spring: { watering: 5, light: 'diffused', lightText: 'Розсіяне світло' },
+            summer: { watering: 4, light: 'diffused', lightText: 'Розсіяне, притінення опівдні' },
+            autumn: { watering: 7, light: 'diffused', lightText: 'Розсіяне світло' },
+            winter: { watering: 10, light: 'bright', lightText: 'Світле місце, подалі від батарей' },
+        },
     },
     {
         id: 'calathea',
@@ -83,6 +84,7 @@ export const plants = [
         watering: 4,
         maxHeight: 80,
         repotMonth: 5,
+        repotMonths: [5],
         petSafe: true,
         toxicNote: null,
         summary: 'Рослина з яскравим візерунком на листі. Потребує м’якої води та високої вологості.',
@@ -90,12 +92,12 @@ export const plants = [
         image: 'images/calathea-800w.jpg',
         imageSmall: 'images/calathea-320w.jpg',
         imageAlt: 'Калатея з візерунчастим листям',
-        care: [
-            { season: 'Весна', watering: 4, light: 'Півтінь, обприскувати листя' },
-            { season: 'Літо', watering: 3, light: 'Півтінь, підвищена вологість' },
-            { season: 'Осінь', watering: 5, light: 'Півтінь' },
-            { season: 'Зима', watering: 7, light: 'Тепла кімната, без протягів' },
-        ],
+        careBySeason: {
+            spring: { watering: 4, light: 'shade', lightText: 'Півтінь, обприскувати листя' },
+            summer: { watering: 3, light: 'shade', lightText: 'Півтінь, підвищена вологість' },
+            autumn: { watering: 5, light: 'shade', lightText: 'Півтінь' },
+            winter: { watering: 7, light: 'shade', lightText: 'Тепла кімната, без протягів' },
+        },
     },
     {
         id: 'ficus',
@@ -107,6 +109,7 @@ export const plants = [
         watering: 7,
         maxHeight: 300,
         repotMonth: 3,
+        repotMonths: [3],
         petSafe: false,
         toxicNote: 'Білий сік дратує шкіру й шлунок тварин',
         summary: 'Деревце з густою кроною. Не любить переставлянь і протягів.',
@@ -114,12 +117,12 @@ export const plants = [
         image: 'images/ficus-800w.jpg',
         imageSmall: 'images/ficus-320w.jpg',
         imageAlt: 'Фікус Бенджаміна з дрібним глянцевим листям',
-        care: [
-            { season: 'Весна', watering: 7, light: 'Яскраве розсіяне світло' },
-            { season: 'Літо', watering: 5, light: 'Яскраве, без прямого сонця опівдні' },
-            { season: 'Осінь', watering: 8, light: 'Яскраве розсіяне світло' },
-            { season: 'Зима', watering: 12, light: 'Максимум світла, без протягів' },
-        ],
+        careBySeason: {
+            spring: { watering: 7, light: 'bright', lightText: 'Яскраве розсіяне світло' },
+            summer: { watering: 5, light: 'bright', lightText: 'Яскраве, без прямого сонця опівдні' },
+            autumn: { watering: 8, light: 'bright', lightText: 'Яскраве розсіяне світло' },
+            winter: { watering: 12, light: 'bright', lightText: 'Максимум світла, без протягів' },
+        },
     },
     {
         id: 'echeveria',
@@ -131,6 +134,7 @@ export const plants = [
         watering: 14,
         maxHeight: 25,
         repotMonth: 4,
+        repotMonths: [4],
         petSafe: true,
         toxicNote: null,
         summary: 'Компактний сукулент для сонячного підвіконня. Поливати лише після просихання ґрунту.',
@@ -138,12 +142,12 @@ export const plants = [
         image: 'images/echeveria-800w.jpg',
         imageSmall: 'images/echeveria-320w.jpg',
         imageAlt: 'Ехеверія – сукулент із щільною розеткою листя',
-        care: [
-            { season: 'Весна', watering: 14, light: 'Яскраве, прямі промені вранці' },
-            { season: 'Літо', watering: 10, light: 'Яскраве, у спеку легке притінення' },
-            { season: 'Осінь', watering: 18, light: 'Яскраве світло' },
-            { season: 'Зима', watering: 30, light: 'Прохолодне світле місце' },
-        ],
+        careBySeason: {
+            spring: { watering: 14, light: 'bright', lightText: 'Яскраве, прямі промені вранці' },
+            summer: { watering: 10, light: 'bright', lightText: 'Яскраве, у спеку легке притінення' },
+            autumn: { watering: 18, light: 'bright', lightText: 'Яскраве світло' },
+            winter: { watering: 30, light: 'bright', lightText: 'Прохолодне світле місце' },
+        },
     },
     {
         id: 'zamioculcas',
@@ -155,6 +159,7 @@ export const plants = [
         watering: 21,
         maxHeight: 100,
         repotMonth: 4,
+        repotMonths: [4],
         petSafe: false,
         toxicNote: 'Сік усіх частин рослини отруйний для котів і собак',
         summary: 'Рослина з блискучим листям, яка довго обходиться без поливу. Підходить для темних кімнат.',
@@ -162,12 +167,12 @@ export const plants = [
         image: 'images/zamioculcas-800w.jpg',
         imageSmall: 'images/zamioculcas-320w.jpg',
         imageAlt: 'Заміокулькас з блискучим темно-зеленим листям у горщику',
-        care: [
-            { season: 'Весна', watering: 21, light: 'Півтінь або розсіяне світло' },
-            { season: 'Літо', watering: 14, light: 'Півтінь, без прямого сонця' },
-            { season: 'Осінь', watering: 25, light: 'Півтінь' },
-            { season: 'Зима', watering: 35, light: 'Прохолодна кімната, полив мінімальний' },
-        ],
+        careBySeason: {
+            spring: { watering: 21, light: 'shade', lightText: 'Півтінь або розсіяне світло' },
+            summer: { watering: 14, light: 'shade', lightText: 'Півтінь, без прямого сонця' },
+            autumn: { watering: 25, light: 'shade', lightText: 'Півтінь' },
+            winter: { watering: 35, light: 'shade', lightText: 'Прохолодна кімната, полив мінімальний' },
+        },
     },
     {
         id: 'spathiphyllum',
@@ -179,6 +184,7 @@ export const plants = [
         watering: 5,
         maxHeight: 60,
         repotMonth: 3,
+        repotMonths: [3],
         petSafe: false,
         toxicNote: 'Сік містить оксалати кальцію, небезпечні для тварин',
         summary: 'Цвіте білими покривалами майже цілий рік. Листя опускається, коли рослині бракує води.',
@@ -186,12 +192,12 @@ export const plants = [
         image: 'images/spathiphyllum-800w.jpg',
         imageSmall: 'images/spathiphyllum-320w.jpg',
         imageAlt: 'Спатифілум з білим квітковим покривалом серед зеленого листя',
-        care: [
-            { season: 'Весна', watering: 5, light: 'Розсіяне світло, без прямих променів' },
-            { season: 'Літо', watering: 3, light: 'Розсіяне, обприскувати листя' },
-            { season: 'Осінь', watering: 6, light: 'Розсіяне світло' },
-            { season: 'Зима', watering: 8, light: 'Світле тепле місце, подалі від батарей' },
-        ],
+        careBySeason: {
+            spring: { watering: 5, light: 'diffused', lightText: 'Розсіяне світло, без прямих променів' },
+            summer: { watering: 3, light: 'diffused', lightText: 'Розсіяне, обприскувати листя' },
+            autumn: { watering: 6, light: 'diffused', lightText: 'Розсіяне світло' },
+            winter: { watering: 8, light: 'bright', lightText: 'Світле тепле місце, подалі від батарей' },
+        },
     },
     {
         id: 'nephrolepis',
@@ -203,6 +209,7 @@ export const plants = [
         watering: 3,
         maxHeight: 70,
         repotMonth: 4,
+        repotMonths: [4],
         petSafe: true,
         toxicNote: null,
         summary: 'Пишна папороть для вологої кімнати. Любить часте обприскування і не терпить сухого ґрунту.',
@@ -210,12 +217,12 @@ export const plants = [
         image: 'images/nephrolepis-800w.jpg',
         imageSmall: 'images/nephrolepis-320w.jpg',
         imageAlt: 'Нефролепіс із довгим перистим листям у підвісному горщику',
-        care: [
-            { season: 'Весна', watering: 3, light: 'Розсіяне світло, обприскувати листя' },
-            { season: 'Літо', watering: 2, light: 'Розсіяне, підвищена вологість' },
-            { season: 'Осінь', watering: 4, light: 'Розсіяне світло' },
-            { season: 'Зима', watering: 5, light: 'Світле місце, подалі від батарей' },
-        ],
+        careBySeason: {
+            spring: { watering: 3, light: 'diffused', lightText: 'Розсіяне світло, обприскувати листя' },
+            summer: { watering: 2, light: 'diffused', lightText: 'Розсіяне, підвищена вологість' },
+            autumn: { watering: 4, light: 'diffused', lightText: 'Розсіяне світло' },
+            winter: { watering: 5, light: 'bright', lightText: 'Світле місце, подалі від батарей' },
+        },
     },
     {
         id: 'areca',
@@ -227,6 +234,7 @@ export const plants = [
         watering: 6,
         maxHeight: 200,
         repotMonth: 5,
+        repotMonths: [5],
         petSafe: true,
         toxicNote: null,
         summary: 'Кімнатна пальма з тонкими перистими листками. Потребує світлого місця й простору.',
@@ -234,12 +242,12 @@ export const plants = [
         image: 'images/areca-800w.jpg',
         imageSmall: 'images/areca-320w.jpg',
         imageAlt: 'Кімнатна пальма арека з тонкими перистими листками',
-        care: [
-            { season: 'Весна', watering: 6, light: 'Яскраве розсіяне світло' },
-            { season: 'Літо', watering: 4, light: 'Яскраве, притінення опівдні' },
-            { season: 'Осінь', watering: 8, light: 'Яскраве розсіяне світло' },
-            { season: 'Зима', watering: 12, light: 'Максимум світла, без протягів' },
-        ],
+        careBySeason: {
+            spring: { watering: 6, light: 'bright', lightText: 'Яскраве розсіяне світло' },
+            summer: { watering: 4, light: 'bright', lightText: 'Яскраве, притінення опівдні' },
+            autumn: { watering: 8, light: 'bright', lightText: 'Яскраве розсіяне світло' },
+            winter: { watering: 12, light: 'bright', lightText: 'Максимум світла, без протягів' },
+        },
     },
     {
         id: 'saintpaulia',
@@ -251,6 +259,7 @@ export const plants = [
         watering: 4,
         maxHeight: 20,
         repotMonth: 3,
+        repotMonths: [3],
         petSafe: true,
         toxicNote: null,
         summary: 'Компактна рослина, яка цвіте майже цілий рік. Поливати треба в піддон, не на листя.',
@@ -258,12 +267,12 @@ export const plants = [
         image: 'images/saintpaulia-800w.jpg',
         imageSmall: 'images/saintpaulia-320w.jpg',
         imageAlt: 'Фіалка узамбарська з оксамитовим листям і фіолетовими квітами',
-        care: [
-            { season: 'Весна', watering: 4, light: 'Розсіяне світло, без прямого сонця' },
-            { season: 'Літо', watering: 3, light: 'Розсіяне, притінення опівдні' },
-            { season: 'Осінь', watering: 5, light: 'Розсіяне світло' },
-            { season: 'Зима', watering: 7, light: 'Світле підвіконня, за потреби підсвітка' },
-        ],
+        careBySeason: {
+            spring: { watering: 4, light: 'diffused', lightText: 'Розсіяне світло, без прямого сонця' },
+            summer: { watering: 3, light: 'diffused', lightText: 'Розсіяне, притінення опівдні' },
+            autumn: { watering: 5, light: 'diffused', lightText: 'Розсіяне світло' },
+            winter: { watering: 7, light: 'bright', lightText: 'Світле підвіконня, за потреби підсвітка' },
+        },
     },
     {
         id: 'peperomia',
@@ -275,6 +284,7 @@ export const plants = [
         watering: 8,
         maxHeight: 30,
         repotMonth: 4,
+        repotMonths: [4],
         petSafe: true,
         toxicNote: null,
         summary: 'Компактна рослина з товстим листям. Терпить півтінь і рідкий полив.',
@@ -282,12 +292,12 @@ export const plants = [
         image: 'images/peperomia-800w.jpg',
         imageSmall: 'images/peperomia-320w.jpg',
         imageAlt: 'Пеперомія з округлим м’ясистим листям у невеликому горщику',
-        care: [
-            { season: 'Весна', watering: 8, light: 'Півтінь або розсіяне світло' },
-            { season: 'Літо', watering: 6, light: 'Півтінь, без прямого сонця' },
-            { season: 'Осінь', watering: 10, light: 'Півтінь' },
-            { season: 'Зима', watering: 14, light: 'Світле прохолодне місце' },
-        ],
+        careBySeason: {
+            spring: { watering: 8, light: 'shade', lightText: 'Півтінь або розсіяне світло' },
+            summer: { watering: 6, light: 'shade', lightText: 'Півтінь, без прямого сонця' },
+            autumn: { watering: 10, light: 'shade', lightText: 'Півтінь' },
+            winter: { watering: 14, light: 'bright', lightText: 'Світле прохолодне місце' },
+        },
     },
 ];
 //# sourceMappingURL=data.js.map

@@ -5,7 +5,9 @@ import {
   formatMonth,
   formatMonthValue,
   formatPetSafe,
+  formatSeason,
 } from './format.js';
+import { SEASONS } from './types/plant.js';
  
 function createSpecRow(term, value) {
   const row = document.createElement('div');
@@ -27,22 +29,20 @@ function createValue(tagName, text, attributes) {
   return element;
 }
  
-// рядок таблиці догляду, сезон у <th scope="row">
-function createCareRow(entry) {
+function createCareRow(seasonName, entry) {
   const row = document.createElement('tr');
   const season = document.createElement('th');
   season.scope = 'row';
-  season.textContent = entry.season;
+  season.textContent = formatSeason(seasonName);
   const watering = document.createElement('td');
   watering.className = 'data-table__num';
   watering.append('раз на ', createValue('data', formatDays(entry.watering), { value: String(entry.watering) }));
   const light = document.createElement('td');
-  light.textContent = entry.light;
+  light.textContent = entry.lightText;
   row.append(season, watering, light);
   return row;
 }
  
-// заповнює шаблон сторінки рослини
 export function createDetails(plant, template) {
   const fragment = template.content.cloneNode(true);
   const article = fragment.querySelector('.plant-details');
@@ -67,12 +67,11 @@ export function createDetails(plant, template) {
   );
  
   article.querySelector('.data-table__caption').textContent = `Догляд за рослиною протягом року: ${plant.fullTitle}`;
-  article.querySelector('.data-table tbody').append(...plant.care.map(createCareRow));
+  article.querySelector('.data-table tbody').append(...SEASONS.map((season) => createCareRow(season, plant.careBySeason[season])));
  
   return fragment.firstElementChild;
 }
  
-// якщо рослину за id не знайдено
 export function createNotFound() {
   const section = document.createElement('section');
   section.className = 'not-found';
