@@ -1,45 +1,48 @@
-// момент перевірки: пізно повідомити про помилку, швидко її зняти
-// усі обробники стоять на формі, конкретне поле беремо з event.target
-import { checkAndShow, clearAllErrors, hasShownError, renderErrorSummary, validateForm, } from './form-validation.js';
-const CHANGE_TYPES = new Set(['checkbox', 'radio', 'select-one']);
+import { isFormField } from './form-fields.js';
+import { checkAndShow, clearAllErrors, hasShownError, renderErrorSummary, toRulesMap, validateForm, } from './form-validation.js';
+const CHANGE_TYPES = ['checkbox', 'radio', 'select-one'];
+function isChangeType(type) {
+    return CHANGE_TYPES.some((item) => item === type);
+}
 export function attachValidation(form, options) {
-    const { rules, dependencies = {}, getContext, summary, onSuccess, onReset } = options;
-    // без JavaScript атрибута novalidate немає, і працює вбудована перевірка браузера
+    const { dependencies = {}, getContext, summary, onSuccess, onReset } = options;
+    const rules = toRulesMap(options.rules);
+    const dependencyMap = new Map(Object.entries(dependencies));
     form.noValidate = true;
     function recheckDependents(name) {
-        for (const dependent of dependencies[name] ?? []) {
+        for (const dependent of dependencyMap.get(name) ?? []) {
             if (hasShownError(form, dependent)) {
                 checkAndShow(form, dependent, rules, getContext());
             }
         }
     }
-    // під час введення помилку лише знімаємо, якщо вона вже показана
     form.addEventListener('input', (event) => {
-        const { name, type } = event.target;
-        if (!name || CHANGE_TYPES.has(type)) {
+        const target = event.target;
+        if (!isFormField(target) || target.name === '' || isChangeType(target.type)) {
             return;
         }
-        if (hasShownError(form, name)) {
-            checkAndShow(form, name, rules, getContext());
+        if (hasShownError(form, target.name)) {
+            checkAndShow(form, target.name, rules, getContext());
         }
-        recheckDependents(name);
+        recheckDependents(target.name);
     });
-    // перша перевірка поля – після втрати фокуса
     form.addEventListener('focusout', (event) => {
-        const { name, type } = event.target;
-        if (!name || CHANGE_TYPES.has(type) || type === 'submit' || type === 'reset') {
+        const target = event.target;
+        if (!isFormField(target) || target.name === '') {
             return;
         }
-        checkAndShow(form, name, rules, getContext());
+        if (isChangeType(target.type) || target.type === 'submit' || target.type === 'reset') {
+            return;
+        }
+        checkAndShow(form, target.name, rules, getContext());
     });
-    // для прапорців, перемикачів і списків момент вибору і є моментом перевірки
     form.addEventListener('change', (event) => {
-        const { name, type } = event.target;
-        if (!name || !CHANGE_TYPES.has(type)) {
+        const target = event.target;
+        if (!isFormField(target) || target.name === '' || !isChangeType(target.type)) {
             return;
         }
-        checkAndShow(form, name, rules, getContext());
-        recheckDependents(name);
+        checkAndShow(form, target.name, rules, getContext());
+        recheckDependents(target.name);
     });
     form.addEventListener('submit', (event) => {
         event.preventDefault();

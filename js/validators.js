@@ -1,4 +1,10 @@
 import { normalize } from './collection.js';
+export function valueRule(check) {
+    return { kind: 'value', check };
+}
+export function groupRule(check) {
+    return { kind: 'group', check };
+}
 export function minTrimmedLength(min) {
     return (value) => {
         const length = value.trim().length;
@@ -36,21 +42,21 @@ export function validateAfterOwned(value, context) {
         : '';
 }
 export const PLANT_RULES = {
-    title: [minTrimmedLength(2), validateTitleUnique],
-    addedAt: [validateNotInFuture],
-    repotMonths: [validateAtLeastOne('Оберіть щонайменше один місяць, придатний для пересадки')],
-    description: [minTrimmedLength(10)],
-    toxicNote: [validateToxicNote],
+    title: [valueRule(minTrimmedLength(2)), valueRule(validateTitleUnique)],
+    addedAt: [valueRule(validateNotInFuture)],
+    repotMonths: [groupRule(validateAtLeastOne('Оберіть щонайменше один місяць, придатний для пересадки'))],
+    description: [valueRule(minTrimmedLength(10))],
+    toxicNote: [valueRule(validateToxicNote)],
 };
 export const PLANT_DEPENDENCIES = {
     petSafe: ['toxicNote'],
 };
 export const REVIEW_RULES = {
-    authorName: [minTrimmedLength(2)],
-    ownedSince: [validateNotInFuture],
-    repottedAt: [validateNotInFuture, validateAfterOwned],
-    rating: [validateAtLeastOne('Оберіть оцінку рослини')],
-    comment: [requiredTrimmed('Напишіть коментар'), minTrimmedLength(20)],
+    authorName: [valueRule(minTrimmedLength(2))],
+    ownedSince: [valueRule(validateNotInFuture)],
+    repottedAt: [valueRule(validateNotInFuture), valueRule(validateAfterOwned)],
+    rating: [groupRule(validateAtLeastOne('Оберіть оцінку рослини'))],
+    comment: [valueRule(requiredTrimmed('Напишіть коментар')), valueRule(minTrimmedLength(20))],
 };
 export const REVIEW_DEPENDENCIES = {
     ownedSince: ['repottedAt'],

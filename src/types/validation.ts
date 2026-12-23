@@ -15,5 +15,7 @@ export type Validator = (value: string, context: ValidationContext) => string;
  
 export type GroupValidator = (values: readonly string[], context: ValidationContext) => string;
  
-export type Rule = Validator | GroupValidator;
+export type Rule =
+  | { readonly kind: 'value'; readonly check: Validator }
+  | { readonly kind: 'group'; readonly check: GroupValidator };
  

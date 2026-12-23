@@ -3,6 +3,14 @@ import type { NewPlant } from './types/plant.js';
 import type { NewReview } from './types/review.js';
 import type { GroupValidator, Rule, ValidationContext, Validator } from './types/validation.js';
  
+export function valueRule(check: Validator): Rule {
+  return { kind: 'value', check };
+}
+ 
+export function groupRule(check: GroupValidator): Rule {
+  return { kind: 'group', check };
+}
+ 
 export function minTrimmedLength(min: number): Validator {
   return (value) => {
     const length = value.trim().length;
@@ -49,11 +57,11 @@ export function validateAfterOwned(value: string, context: ValidationContext): s
 }
  
 export const PLANT_RULES = {
-  title: [minTrimmedLength(2), validateTitleUnique],
-  addedAt: [validateNotInFuture],
-  repotMonths: [validateAtLeastOne('Оберіть щонайменше один місяць, придатний для пересадки')],
-  description: [minTrimmedLength(10)],
-  toxicNote: [validateToxicNote],
+  title: [valueRule(minTrimmedLength(2)), valueRule(validateTitleUnique)],
+  addedAt: [valueRule(validateNotInFuture)],
+  repotMonths: [groupRule(validateAtLeastOne('Оберіть щонайменше один місяць, придатний для пересадки'))],
+  description: [valueRule(minTrimmedLength(10))],
+  toxicNote: [valueRule(validateToxicNote)],
 } satisfies Partial<Record<keyof NewPlant, readonly Rule[]>>;
  
 export const PLANT_DEPENDENCIES = {
@@ -61,11 +69,11 @@ export const PLANT_DEPENDENCIES = {
 } satisfies Partial<Record<keyof NewPlant, readonly (keyof NewPlant)[]>>;
  
 export const REVIEW_RULES = {
-  authorName: [minTrimmedLength(2)],
-  ownedSince: [validateNotInFuture],
-  repottedAt: [validateNotInFuture, validateAfterOwned],
-  rating: [validateAtLeastOne('Оберіть оцінку рослини')],
-  comment: [requiredTrimmed('Напишіть коментар'), minTrimmedLength(20)],
+  authorName: [valueRule(minTrimmedLength(2))],
+  ownedSince: [valueRule(validateNotInFuture)],
+  repottedAt: [valueRule(validateNotInFuture), valueRule(validateAfterOwned)],
+  rating: [groupRule(validateAtLeastOne('Оберіть оцінку рослини'))],
+  comment: [valueRule(requiredTrimmed('Напишіть коментар')), valueRule(minTrimmedLength(20))],
 } satisfies Partial<Record<keyof NewReview, readonly Rule[]>>;
  
 export const REVIEW_DEPENDENCIES = {
