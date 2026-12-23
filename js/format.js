@@ -1,13 +1,7 @@
-// чисті функції форматування: беруть значення з параметрів, повертають рядок і не торкаються DOM
 const LOCALE = 'uk-UA';
 const monthFormat = new Intl.DateTimeFormat(LOCALE, { month: 'long', timeZone: 'UTC' });
 const averageFormat = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
 const pluralRules = new Intl.PluralRules(LOCALE);
-const LIGHT_LABELS = {
-    bright: 'яскраве',
-    diffused: 'розсіяне',
-    shade: 'півтінь',
-};
 export const PLANT_FORMS = {
     one: 'рослина',
     few: 'рослини',
@@ -21,19 +15,52 @@ export const DAY_FORMS = {
     other: 'дня',
 };
 export function pluralize(count, forms) {
-    return forms[pluralRules.select(count)];
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
-// 4 → «Квітень»: назву місяця дає Intl, власного масиву не потрібно
 export function formatMonth(month) {
     const name = monthFormat.format(new Date(Date.UTC(2027, month - 1, 1)));
     return name.charAt(0).toUpperCase() + name.slice(1);
 }
-// 4 → «2027-04» для атрибута datetime
 export function formatMonthValue(month) {
     return `2027-${String(month).padStart(2, '0')}`;
 }
 export function formatLight(light) {
-    return LIGHT_LABELS[light] ?? light;
+    switch (light) {
+        case 'bright':
+            return 'яскраве';
+        case 'diffused':
+            return 'розсіяне';
+        case 'shade':
+            return 'півтінь';
+        default: {
+            const unreachable = light;
+            return unreachable;
+        }
+    }
+}
+export function formatSeason(season) {
+    switch (season) {
+        case 'spring':
+            return 'Весна';
+        case 'summer':
+            return 'Літо';
+        case 'autumn':
+            return 'Осінь';
+        case 'winter':
+            return 'Зима';
+        default: {
+            const unreachable = season;
+            return unreachable;
+        }
+    }
 }
 export function formatDays(days) {
     return `${days} ${pluralize(days, DAY_FORMS)}`;
@@ -47,7 +74,6 @@ export function formatPetSafe(petSafe) {
 export function formatFavoritesCount(count) {
     return `У вибраному ${count} ${pluralize(count, PLANT_FORMS)}`;
 }
-// адреса сторінки деталей: значення кодує searchParams, а не склеювання рядків
 export function buildDetailsUrl(id, baseHref) {
     const url = new URL('details.html', baseHref);
     url.searchParams.set('id', id);
