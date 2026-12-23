@@ -115,3 +115,17 @@ WEB-houseplants-project/
 - `js/admin-table.js` – таблиця адміністратора будується з того самого масиву, що й каталог;
 - у даних з’явилися поля `plantCode`, `addedAt` і `toxicNote`, форми отримали групу місяців пересадки й поле пояснення небезпеки.
  
+ 
+## Лабораторна робота №11
+ 
+Клієнтський код частково переведено на TypeScript:
+ 
+- `package.json` і `tsconfig.json` – компілятор TypeScript як dev-залежність, сценарії `build`, `watch` і `typecheck`; вихідні файли лежать у `src/`, зібрані – у `js/` (збірка лежить у репозиторії, бо GitHub Pages не запускає збірку);
+- `src/types/` – модуль типів: `Plant`, `NewPlant`, `NewReview`, `FilterState`, `ValidationContext`, перелічення `LIGHT_LEVELS`, `SEASONS`, `SORT_KEYS`;
+- `src/data.ts` – дані з типом `readonly Plant[]`, догляд за сезонами в `careBySeason`;
+- `src/format.ts`, `src/collection.ts`, `src/debounce.ts`, `src/validators.ts` – чисті функції з типами, вичерпні `switch` з `never`, компаратори з `satisfies`;
+- `src/*.js` з роботою з DOM залишаються на JavaScript до наступної роботи.
+ 
+Збірка: `npm install`, потім `npm run build`. Перевірка типів без запису файлів: `npm run typecheck`.
+ 
+ 
