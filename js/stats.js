@@ -1,4 +1,5 @@
 import { formatAverageDays, formatDays, formatLight } from './format.js';
+import { LIGHT_LEVELS } from './types/plant.js';
 const DASH = '–';
 function daysOrDash(value) {
     return value === null ? DASH : formatDays(value);
@@ -15,8 +16,7 @@ function createStat(term, value) {
     row.append(dt, dd);
     return row;
 }
-// заповнює <dl> статистикою відібраних рослин
 export function renderStats(list, stats, byLight) {
-    list.replaceChildren(createStat('Рослин', String(stats.count)), createStat('Середній інтервал поливу', stats.average === null ? DASH : formatAverageDays(stats.average)), createStat('Найчастіший полив', daysOrDash(stats.min)), createStat('Найрідший полив', daysOrDash(stats.max)), createStat('Безпечних для тварин', String(stats.petSafe)), ...Object.entries(byLight).map(([light, count]) => createStat(formatLight(light), String(count))));
+    list.replaceChildren(createStat('Рослин', String(stats.count)), createStat('Середній інтервал поливу', stats.average === null ? DASH : formatAverageDays(stats.average)), createStat('Найчастіший полив', daysOrDash(stats.min)), createStat('Найрідший полив', daysOrDash(stats.max)), createStat('Безпечних для тварин', String(stats.petSafe)), ...LIGHT_LEVELS.map((light) => createStat(formatLight(light), String(byLight[light]))));
 }
 //# sourceMappingURL=stats.js.map

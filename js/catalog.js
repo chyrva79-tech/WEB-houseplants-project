@@ -1,5 +1,4 @@
 import { createCard } from './card.js';
-// порожній стан без класу catalog-list__item, щоб на нього не діяла підсітка картки
 export function createEmptyState(message, withReset) {
     const item = document.createElement('li');
     item.className = 'catalog-list__empty';
@@ -17,7 +16,6 @@ export function createEmptyState(message, withReset) {
     }
     return item;
 }
-// текст порожнього стану з умовами, за якими нічого не знайдено
 export function describeNoResults(query, lightLabel) {
     const where = lightLabel === null ? 'серед усіх рослин' : `серед рослин з освітленням «${lightLabel}»`;
     const trimmed = query.trim();
@@ -25,7 +23,6 @@ export function describeNoResults(query, lightLabel) {
         ? `${where.charAt(0).toUpperCase()}${where.slice(1)} нічого не знайдено.`
         : `За запитом «${trimmed}» ${where} нічого не знайдено.`;
 }
-// замінює вміст списку одним викликом і повертає кількість карток
 export function renderCatalog(list, plants, template, options = {}) {
     const { query = '', favorites, emptyMessage = 'Нічого не знайдено.', canReset = false } = options;
     if (plants.length === 0) {

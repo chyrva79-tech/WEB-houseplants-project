@@ -1,44 +1,41 @@
+import { requireElement } from './dom.js';
 import { buildDetailsUrl, formatDays, formatHeight, formatLight, formatMonth, formatMonthValue, formatPetSafe, } from './format.js';
 import { createHighlightedText } from './highlight.js';
-// створює картку з об'єкта даних за шаблоном
-// дані потрапляють лише в textContent і атрибути, рядок не розбирається як розмітка
-// функція нічого нікуди не вставляє: це вирішує код, який її викликав
 export function createCard(plant, template, options = {}) {
     const { query = '', favorites = new Set() } = options;
-    const fragment = template.content.cloneNode(true);
-    const item = fragment.firstElementChild;
-    const card = item.querySelector('.plant-card');
+    const fragment = document.importNode(template.content, true);
+    const item = requireElement('.catalog-list__item', HTMLLIElement, fragment);
+    const card = requireElement('.plant-card', HTMLElement, item);
     const descriptionId = `description-${plant.id}`;
     card.dataset.id = plant.id;
     card.dataset.light = plant.light;
-    const link = card.querySelector('.plant-card__link');
+    const link = requireElement('.plant-card__link', HTMLAnchorElement, card);
     link.replaceChildren(...createHighlightedText(plant.title, query));
     link.href = buildDetailsUrl(plant.id, document.baseURI);
-    const image = card.querySelector('.plant-card__image');
+    const image = requireElement('.plant-card__image', HTMLImageElement, card);
     image.src = plant.imageSmall;
     image.srcset = `${plant.imageSmall} 320w, ${plant.image} 800w`;
     image.alt = plant.imageAlt;
     image.title = plant.title;
-    const badge = card.querySelector('.plant-card__badge');
+    const badge = requireElement('.plant-card__badge', HTMLParagraphElement, card);
     badge.dataset.light = plant.light;
     badge.textContent = `Світло: ${formatLight(plant.light)}`;
-    card.querySelector('.plant-card__height').textContent = formatHeight(plant.maxHeight);
-    const repot = card.querySelector('.plant-card__repot');
+    requireElement('.plant-card__height', HTMLSpanElement, card).textContent = formatHeight(plant.maxHeight);
+    const repot = requireElement('.plant-card__repot', HTMLTimeElement, card);
     repot.dateTime = formatMonthValue(plant.repotMonth);
     repot.textContent = formatMonth(plant.repotMonth).toLowerCase();
-    card.querySelector('.plant-card__text').textContent = plant.summary;
-    const description = card.querySelector('.plant-card__description');
+    requireElement('.plant-card__text', HTMLParagraphElement, card).textContent = plant.summary;
+    const description = requireElement('.plant-card__description', HTMLParagraphElement, card);
     description.id = descriptionId;
     description.textContent = plant.description;
-    const toggle = card.querySelector('[data-action="toggle-description"]');
+    const toggle = requireElement('[data-action="toggle-description"]', HTMLButtonElement, card);
     toggle.setAttribute('aria-controls', descriptionId);
-    // стан вибраного беремо з набору, бо після фільтрації картки створюються заново
-    const favorite = card.querySelector('[data-action="favorite"]');
+    const favorite = requireElement('[data-action="favorite"]', HTMLButtonElement, card);
     favorite.setAttribute('aria-pressed', String(favorites.has(plant.id)));
-    const water = card.querySelector('.plant-card__number');
+    const water = requireElement('.plant-card__number', HTMLDataElement, card);
     water.value = String(plant.watering);
     water.textContent = formatDays(plant.watering);
-    const pet = card.querySelector('.plant-card__pet');
+    const pet = requireElement('.plant-card__pet', HTMLParagraphElement, card);
     pet.dataset.petSafe = String(plant.petSafe);
     pet.textContent = `Безпечна для тварин: ${formatPetSafe(plant.petSafe)}`;
     return item;
