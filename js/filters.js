@@ -1,14 +1,11 @@
-import { SORT_KEYS } from './collection.js';
-// ключі збігаються з атрибутами name полів форми фільтрів
-export const DEFAULT_STATE = { query: '', light: 'all', sort: 'name' };
-export const LIGHTS = ['bright', 'diffused', 'shade'];
-// значення з форми чи з адреси перевіряємо на допустимість
+import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
+import { LIGHT_LEVELS } from './types/plant.js';
 export function normalizeState(raw) {
     const light = String(raw.light ?? DEFAULT_STATE.light);
     const sort = String(raw.sort ?? DEFAULT_STATE.sort);
     return {
         query: String(raw.query ?? DEFAULT_STATE.query).slice(0, 80),
-        light: light === 'all' || LIGHTS.includes(light) ? light : DEFAULT_STATE.light,
+        light: light === 'all' || LIGHT_LEVELS.includes(light) ? light : DEFAULT_STATE.light,
         sort: SORT_KEYS.includes(sort) ? sort : DEFAULT_STATE.sort,
     };
 }
@@ -20,7 +17,6 @@ export function readFilterState(form) {
         sort: data.get('sort'),
     });
 }
-// стан каталогу зберігається в параметрах адреси, тому посиланням можна поділитися
 export function readStateFromUrl(search) {
     const params = new URLSearchParams(search);
     return normalizeState({
@@ -41,7 +37,6 @@ export function buildStateUrl(state, href) {
     }
     return url.href;
 }
-// виставляє поля форми за станом, наприклад після відкриття посилання з параметрами
 export function writeStateToForm(form, state) {
     form.elements.query.value = state.query;
     form.elements.sort.value = state.sort;

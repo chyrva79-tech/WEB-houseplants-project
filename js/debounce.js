@@ -1,7 +1,5 @@
-// відкладає виклик, доки між викликами не мине delayMs
-// timerId живе в замиканні й спільний для всіх викликів повернутої функції
 export function debounce(callback, delayMs) {
-    let timerId = null;
+    let timerId;
     return (...args) => {
         clearTimeout(timerId);
         timerId = setTimeout(() => callback(...args), delayMs);

@@ -1,7 +1,7 @@
-// точка входу сторінки деталей
 import { plants } from './data.js';
 import { requireElement } from './dom.js';
 import { renderDetails } from './details.js';
+import { lookupPlant } from './collection.js';
  
 const SITE_NAME = 'Зелений дім';
  
@@ -10,9 +10,9 @@ const template = requireElement('#details-template');
 const crumb = requireElement('.breadcrumbs__link[aria-current="page"]');
 const review = requireElement('#review');
  
-// id з адреси може бути будь-яким, тому шукаємо його в даних
 const id = new URLSearchParams(window.location.search).get('id');
-const plant = plants.find((item) => item.id === id) ?? null;
+const result = lookupPlant(plants, id);
+const plant = result.status === 'found' ? result.item : null;
  
 renderDetails(root, plant, template);
  

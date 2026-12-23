@@ -1,12 +1,10 @@
-// точка входу каталогу: стан, обробники форми й одна функція оновлення
 import { plants } from './data.js';
 import { requireElement } from './dom.js';
 import { describeNoResults, renderCatalog } from './catalog.js';
 import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
 import { applyFilters, calculateStats, countByLight } from './collection.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 import {
-  DEFAULT_STATE,
-  LIGHTS,
   buildStateUrl,
   readFilterState,
   readStateFromUrl,
@@ -38,7 +36,7 @@ function update() {
       : describeNoResults(state.query, lightLabel),
     canReset: plants.length > 0,
   });
-  renderStats(statsList, calculateStats(visible), countByLight(visible, LIGHTS));
+  renderStats(statsList, calculateStats(visible), countByLight(visible));
   status.textContent = formatResultsCount(visible.length);
   window.history.replaceState(null, '', buildStateUrl(state, window.location.href));
 }
@@ -54,7 +52,6 @@ function updateFromForm() {
  
 const updateFromSearch = debounce(updateFromForm, 250);
  
-// пошук чекає паузи у введенні, освітлення й сортування застосовуються одразу
 form.addEventListener('input', (event) => {
   if (event.target.name === 'query') {
     updateFromSearch();
@@ -67,13 +64,11 @@ form.addEventListener('change', (event) => {
   }
 });
  
-// Enter у полі пошуку не перезавантажує сторінку
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   updateFromForm();
 });
  
-// під час reset поля ще містять старі значення, тому беремо DEFAULT_STATE
 form.addEventListener('reset', () => {
   setState({ ...DEFAULT_STATE });
 });

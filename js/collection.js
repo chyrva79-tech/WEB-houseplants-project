@@ -1,11 +1,8 @@
-// чисті функції обробки колекції: не звертаються до DOM і не змінюють аргументів
 const LOCALE = 'uk-UA';
-// колатор створюється один раз, бо порівняння викликається багато разів
 const collator = new Intl.Collator(LOCALE);
 export function normalize(text) {
-    return String(text).trim().toLocaleLowerCase(LOCALE);
+    return text.trim().toLocaleLowerCase(LOCALE);
 }
-// шукаємо в назві, короткому тексті й повному описі
 function matchesNeedle(plant, needle) {
     return normalize(plant.title).includes(needle)
         || normalize(plant.summary).includes(needle)
@@ -17,14 +14,13 @@ export function matchesQuery(plant, query) {
 export function filterByQuery(plants, query) {
     const needle = normalize(query);
     if (needle === '') {
-        return plants.slice();
+        return [...plants];
     }
     return plants.filter((plant) => matchesNeedle(plant, needle));
 }
-// 'all' означає будь-яке освітлення
 export function filterByLight(plants, light) {
     if (light === 'all') {
-        return plants.slice();
+        return [...plants];
     }
     return plants.filter((plant) => plant.light === light);
 }
@@ -46,16 +42,13 @@ const COMPARATORS = {
     'water-desc': compareByWateringDesc,
     'height-desc': compareByHeightDesc,
 };
-export const SORT_KEYS = Object.keys(COMPARATORS);
 export function getComparator(sortKey) {
-    return COMPARATORS[sortKey] ?? compareByTitle;
+    return COMPARATORS[sortKey];
 }
-// спершу відкидаємо зайве, потім сортуємо менший масив
 export function applyFilters(plants, state) {
     return filterByLight(filterByQuery(plants, state.query), state.light)
         .toSorted(getComparator(state.sort));
 }
-// кількість, середній, найменший і найбільший інтервал поливу за один прохід
 export function calculateStats(plants) {
     const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, petSafe: 0 };
     const acc = plants.reduce((result, plant) => ({
@@ -74,12 +67,23 @@ export function calculateStats(plants) {
         petSafe: acc.petSafe,
     };
 }
-// кількість рослин для кожної категорії освітлення, порожні категорії мають 0
-export function countByLight(plants, lights) {
-    const initial = Object.fromEntries(lights.map((light) => [light, 0]));
-    return plants.reduce((result, plant) => ({
-        ...result,
-        [plant.light]: (result[plant.light] ?? 0) + 1,
-    }), initial);
+function createEmptyCounts() {
+    return { bright: 0, diffused: 0, shade: 0 };
+}
+export function countByLight(plants) {
+    const counts = createEmptyCounts();
+    for (const plant of plants) {
+        counts[plant.light] += 1;
+    }
+    return counts;
+}
+export function findById(items, id) {
+    return items.find((item) => item.id === id);
+}
+export function lookupPlant(items, id) {
+    const item = id === null ? undefined : findById(items, id);
+    return item === undefined
+        ? { status: 'not-found', id }
+        : { status: 'found', item };
 }
 //# sourceMappingURL=collection.js.map
