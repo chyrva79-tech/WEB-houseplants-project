@@ -1,19 +1,20 @@
-import { plants } from './data.js';
-import { requireElement } from './dom.js';
-import { describeNoResults, renderCatalog } from './catalog.js';
 import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
+import { describeNoResults, renderCatalog } from './catalog.js';
 import { applyFilters, calculateStats, countByLight } from './collection.js';
-import { DEFAULT_STATE } from './types/filter-state.js';
-import { buildStateUrl, readFilterState, readStateFromUrl, writeStateToForm, } from './filters.js';
+import { plants } from './data.js';
 import { debounce } from './debounce.js';
-import { renderStats } from './stats.js';
+import { requireElement } from './dom.js';
+import { buildStateUrl, readFilterState, readStateFromUrl, writeStateToForm, } from './filters.js';
 import { formatLight, formatResultsCount } from './format.js';
-const form = requireElement('.filters');
-const list = requireElement('.catalog-list');
-const template = requireElement('#card-template');
-const counter = requireElement('#favorites-counter');
-const status = requireElement('#results-status');
-const statsList = requireElement('.stats__list');
+import { isFormField } from './form-fields.js';
+import { renderStats } from './stats.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
+const form = requireElement('.filters', HTMLFormElement);
+const list = requireElement('.catalog-list', HTMLUListElement);
+const template = requireElement('#card-template', HTMLTemplateElement);
+const counter = requireElement('#favorites-counter', HTMLParagraphElement);
+const status = requireElement('#results-status', HTMLParagraphElement);
+const statsList = requireElement('.stats__list', HTMLDListElement);
 const favorites = new Set();
 let state = readStateFromUrl(window.location.search);
 writeStateToForm(form, state);
@@ -37,16 +38,16 @@ function setState(next) {
     update();
 }
 function updateFromForm() {
-    setState(readFilterState(form));
+    setState(readFilterState(new FormData(form)));
 }
 const updateFromSearch = debounce(updateFromForm, 250);
 form.addEventListener('input', (event) => {
-    if (event.target.name === 'query') {
+    if (isFormField(event.target) && event.target.name === 'query') {
         updateFromSearch();
     }
 });
 form.addEventListener('change', (event) => {
-    if (event.target.name !== 'query') {
+    if (isFormField(event.target) && event.target.name !== 'query') {
         updateFromForm();
     }
 });
