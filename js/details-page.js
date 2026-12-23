@@ -1,24 +1,28 @@
-import { plants } from './data.js';
-import { requireElement } from './dom.js';
-import { renderDetails } from './details.js';
 import { lookupPlant } from './collection.js';
+import { plants } from './data.js';
+import { readIdParam, requireElement } from './dom.js';
+import { renderDetails } from './details.js';
 const SITE_NAME = 'Зелений дім';
-const root = requireElement('#details-root');
-const template = requireElement('#details-template');
-const crumb = requireElement('.breadcrumbs__link[aria-current="page"]');
-const review = requireElement('#review');
-const id = new URLSearchParams(window.location.search).get('id');
-const result = lookupPlant(plants, id);
-const plant = result.status === 'found' ? result.item : null;
-renderDetails(root, plant, template);
-if (plant) {
-    document.title = `${plant.fullTitle} – ${SITE_NAME}`;
-    crumb.textContent = plant.title;
-    crumb.href = `details.html?id=${encodeURIComponent(plant.id)}`;
-}
-else {
-    document.title = `Рослину не знайдено – ${SITE_NAME}`;
-    crumb.textContent = 'Рослину не знайдено';
-    review.hidden = true;
+const root = requireElement('#details-root', HTMLElement);
+const template = requireElement('#details-template', HTMLTemplateElement);
+const crumb = requireElement('.breadcrumbs__link[aria-current="page"]', HTMLAnchorElement);
+const review = requireElement('#review', HTMLElement);
+const result = lookupPlant(plants, readIdParam(window.location.search));
+renderDetails(root, result, template);
+switch (result.status) {
+    case 'found':
+        document.title = `${result.item.fullTitle} – ${SITE_NAME}`;
+        crumb.textContent = result.item.title;
+        crumb.href = `details.html?id=${encodeURIComponent(result.item.id)}`;
+        break;
+    case 'not-found':
+        document.title = `Рослину не знайдено – ${SITE_NAME}`;
+        crumb.textContent = 'Рослину не знайдено';
+        review.hidden = true;
+        break;
+    default: {
+        const unreachable = result;
+        throw new Error(`Невідомий результат пошуку ${String(unreachable)}`);
+    }
 }
 //# sourceMappingURL=details-page.js.map

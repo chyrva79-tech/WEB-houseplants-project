@@ -1,5 +1,9 @@
+import { requireElement } from './dom.js';
 import { formatDays, formatHeight, formatLight, formatMonth, formatMonthValue, formatPetSafe, formatSeason, } from './format.js';
 import { SEASONS } from './types/plant.js';
+function capitalize(text) {
+    return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+}
 function createSpecRow(term, value) {
     const row = document.createElement('div');
     row.className = 'specs__row';
@@ -12,41 +16,46 @@ function createSpecRow(term, value) {
     row.append(dt, dd);
     return row;
 }
-function createValue(tagName, text, attributes) {
-    const element = document.createElement(tagName);
+function createDataValue(text, value) {
+    const element = document.createElement('data');
     element.textContent = text;
-    Object.assign(element, attributes);
+    element.value = String(value);
     return element;
 }
-function createCareRow(seasonName, entry) {
+function createTimeValue(text, dateTime) {
+    const element = document.createElement('time');
+    element.textContent = text;
+    element.dateTime = dateTime;
+    return element;
+}
+function createCareRow(season, entry) {
     const row = document.createElement('tr');
-    const season = document.createElement('th');
-    season.scope = 'row';
-    season.textContent = formatSeason(seasonName);
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = formatSeason(season);
     const watering = document.createElement('td');
     watering.className = 'data-table__num';
-    watering.append('раз на ', createValue('data', formatDays(entry.watering), { value: String(entry.watering) }));
+    watering.append('раз на ', createDataValue(formatDays(entry.watering), entry.watering));
     const light = document.createElement('td');
     light.textContent = entry.lightText;
-    row.append(season, watering, light);
+    row.append(name, watering, light);
     return row;
 }
 export function createDetails(plant, template) {
-    const fragment = template.content.cloneNode(true);
-    const article = fragment.querySelector('.plant-details');
+    const fragment = document.importNode(template.content, true);
+    const article = requireElement('.plant-details', HTMLElement, fragment);
     article.dataset.id = plant.id;
-    article.querySelector('.plant-details__title').textContent = plant.fullTitle;
-    article.querySelector('.plant-details__description').textContent = plant.description;
-    const image = article.querySelector('.photo__image');
+    requireElement('.plant-details__title', HTMLHeadingElement, article).textContent = plant.fullTitle;
+    requireElement('.plant-details__description', HTMLParagraphElement, article).textContent = plant.description;
+    const image = requireElement('.photo__image', HTMLImageElement, article);
     image.src = plant.image;
     image.alt = plant.imageAlt;
-    article.querySelector('.photo__caption').textContent = `${plant.fullTitle} в домашніх умовах`;
-    article.querySelector('.specs').append(createSpecRow('Вимоги до світла', `${formatLight(plant.light)[0].toUpperCase()}${formatLight(plant.light).slice(1)} світло`), createSpecRow('Частота поливу', createValue('data', `раз на ${formatDays(plant.watering)}`, { value: String(plant.watering) })), createSpecRow('Максимальна висота', createValue('data', `до ${formatHeight(plant.maxHeight)}`, { value: String(plant.maxHeight) })), createSpecRow('Найкращий час пересадки', createValue('time', formatMonth(plant.repotMonth).toLowerCase(), {
-        dateTime: formatMonthValue(plant.repotMonth),
-    })), createSpecRow('Безпечна для тварин', formatPetSafe(plant.petSafe)[0].toUpperCase() + formatPetSafe(plant.petSafe).slice(1)));
-    article.querySelector('.data-table__caption').textContent = `Догляд за рослиною протягом року: ${plant.fullTitle}`;
-    article.querySelector('.data-table tbody').append(...SEASONS.map((season) => createCareRow(season, plant.careBySeason[season])));
-    return fragment.firstElementChild;
+    requireElement('.photo__caption', HTMLElement, article).textContent = `${plant.fullTitle} в домашніх умовах`;
+    requireElement('.specs', HTMLDListElement, article).append(createSpecRow('Вимоги до світла', `${capitalize(formatLight(plant.light))} світло`), createSpecRow('Частота поливу', createDataValue(`раз на ${formatDays(plant.watering)}`, plant.watering)), createSpecRow('Максимальна висота', createDataValue(`до ${formatHeight(plant.maxHeight)}`, plant.maxHeight)), createSpecRow('Найкращий час пересадки', createTimeValue(formatMonth(plant.repotMonth).toLowerCase(), formatMonthValue(plant.repotMonth))), createSpecRow('Безпечна для тварин', capitalize(formatPetSafe(plant.petSafe))));
+    requireElement('.data-table__caption', HTMLTableCaptionElement, article).textContent =
+        `Догляд за рослиною протягом року: ${plant.fullTitle}`;
+    requireElement('.data-table tbody', HTMLTableSectionElement, article).append(...SEASONS.map((season) => createCareRow(season, plant.careBySeason[season])));
+    return article;
 }
 export function createNotFound() {
     const section = document.createElement('section');
@@ -64,7 +73,18 @@ export function createNotFound() {
     section.append(title, text, back);
     return section;
 }
-export function renderDetails(root, plant, template) {
-    root.replaceChildren(plant ? createDetails(plant, template) : createNotFound());
+export function renderDetails(root, result, template) {
+    switch (result.status) {
+        case 'found':
+            root.replaceChildren(createDetails(result.item, template));
+            break;
+        case 'not-found':
+            root.replaceChildren(createNotFound());
+            break;
+        default: {
+            const unreachable = result;
+            throw new Error(`Невідомий результат пошуку ${String(unreachable)}`);
+        }
+    }
 }
 //# sourceMappingURL=details.js.map
