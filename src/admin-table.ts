@@ -1,15 +1,16 @@
 import { buildDetailsUrl, formatLight, formatPetSafe } from './format.js';
+import type { LightLevel, Plant } from './types/plant.js';
  
-function cell(text, className) {
+function cell(text: string, className?: string): HTMLTableCellElement {
   const td = document.createElement('td');
   td.textContent = text;
-  if (className) {
+  if (className !== undefined) {
     td.className = className;
   }
   return td;
 }
  
-function actionLink(href, text, title) {
+function actionLink(href: string, text: string, title: string): HTMLAnchorElement {
   const link = document.createElement('a');
   link.className = 'button button--secondary';
   link.href = href;
@@ -20,12 +21,11 @@ function actionLink(href, text, title) {
   return link;
 }
  
-// у таблиці «півтінь» уже самодостатня, решта категорій потребують слова «світло»
-function lightLabel(light) {
+function lightLabel(light: LightLevel): string {
   return light === 'shade' ? formatLight(light) : `${formatLight(light)} світло`;
 }
  
-function createRow(plant) {
+function createRow(plant: Plant): HTMLTableRowElement {
   const row = document.createElement('tr');
   const name = document.createElement('th');
   name.scope = 'row';
@@ -54,8 +54,7 @@ function createRow(plant) {
   return row;
 }
  
-// таблиця адміністратора будується з того самого масиву, що й каталог
-export function renderPlantsTable(tbody, plants) {
+export function renderPlantsTable(tbody: HTMLElement, plants: readonly Plant[]): void {
   tbody.replaceChildren(...plants.map(createRow));
 }
  

@@ -2,7 +2,7 @@ import { buildDetailsUrl, formatLight, formatPetSafe } from './format.js';
 function cell(text, className) {
     const td = document.createElement('td');
     td.textContent = text;
-    if (className) {
+    if (className !== undefined) {
         td.className = className;
     }
     return td;
@@ -17,7 +17,6 @@ function actionLink(href, text, title) {
     link.append(text, hidden);
     return link;
 }
-// у таблиці «півтінь» уже самодостатня, решта категорій потребують слова «світло»
 function lightLabel(light) {
     return light === 'shade' ? formatLight(light) : `${formatLight(light)} світло`;
 }
@@ -42,7 +41,6 @@ function createRow(plant) {
     row.append(name, cell(lightLabel(plant.light)), water, pet, actions);
     return row;
 }
-// таблиця адміністратора будується з того самого масиву, що й каталог
 export function renderPlantsTable(tbody, plants) {
     tbody.replaceChildren(...plants.map(createRow));
 }

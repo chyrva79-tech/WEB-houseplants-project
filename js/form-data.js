@@ -1,66 +1,108 @@
-export function normalizeText(value) {
-    return String(value ?? '').trim().replace(/\s+/g, ' ');
-}
-function textOrNull(value) {
-    const text = normalizeText(value);
-    return text === '' ? null : text;
-}
-function numberOrNull(value) {
-    const text = normalizeText(value);
-    return text === '' ? null : Number(text);
-}
-export function formDataToPlant(formData, { id }) {
-    const repotMonths = formData.getAll('repotMonths').map(Number);
-    const petSafe = formData.has('petSafe');
+import { formatLight } from './format.js';
+import { getFieldsByName, requireField, requireInput } from './form-fields.js';
+import { normalizeText, parseOptionalNumber, readText, readTexts, textOrNull } from './form-values.js';
+import { isLightLevel, isMonth } from './guards.js';
+export const PARSE_MESSAGES = {
+    title: 'Вкажіть назву рослини',
+    light: 'Оберіть вимоги до світла',
+    waterDays: 'Вкажіть, як часто поливати',
+    maxHeight: 'Вкажіть максимальну висоту',
+    repotMonths: 'Оберіть щонайменше один місяць, придатний для пересадки',
+};
+function buildCare(watering, light) {
+    const entry = { watering, light, lightText: formatLight(light) };
     return {
-        id,
-        title: normalizeText(formData.get('title')),
-        fullTitle: normalizeText(formData.get('title')),
-        plantCode: normalizeText(formData.get('plantCode')),
-        light: normalizeText(formData.get('light')),
-        watering: numberOrNull(formData.get('waterDays')),
-        maxHeight: numberOrNull(formData.get('maxHeight')),
-        addedAt: normalizeText(formData.get('addedAt')),
-        repotMonths,
-        repotMonth: repotMonths[0] ?? null,
-        petSafe,
-        toxicNote: petSafe ? null : textOrNull(formData.get('toxicNote')),
-        image: textOrNull(formData.get('image')),
-        imageSmall: textOrNull(formData.get('image')),
-        imageAlt: normalizeText(formData.get('title')),
-        summary: normalizeText(formData.get('description')),
-        description: normalizeText(formData.get('description')),
-        careBySeason: null,
+        spring: { ...entry },
+        summer: { ...entry },
+        autumn: { ...entry },
+        winter: { ...entry },
     };
 }
-export function formDataToReview(formData) {
+function readMonths(data) {
+    const months = readTexts(data, 'repotMonths').map((value) => Number(value));
+    return months.length > 0 && months.every(isMonth) ? months : null;
+}
+export function formDataToPlant(data, id) {
+    const title = normalizeText(readText(data, 'title'));
+    if (title === '') {
+        return { ok: false, field: 'title' };
+    }
+    const light = normalizeText(readText(data, 'light'));
+    if (!isLightLevel(light)) {
+        return { ok: false, field: 'light' };
+    }
+    const watering = parseOptionalNumber(readText(data, 'waterDays'));
+    if (watering === null) {
+        return { ok: false, field: 'waterDays' };
+    }
+    const maxHeight = parseOptionalNumber(readText(data, 'maxHeight'));
+    if (maxHeight === null) {
+        return { ok: false, field: 'maxHeight' };
+    }
+    const repotMonths = readMonths(data);
+    if (repotMonths === null) {
+        return { ok: false, field: 'repotMonths' };
+    }
+    const [repotMonth] = repotMonths;
+    if (repotMonth === undefined) {
+        return { ok: false, field: 'repotMonths' };
+    }
+    const petSafe = data.has('petSafe');
+    const description = normalizeText(readText(data, 'description'));
+    const image = textOrNull(readText(data, 'image')) ?? '';
     return {
-        authorName: textOrNull(formData.get('authorName')),
-        email: normalizeText(formData.get('email')),
-        phone: textOrNull(formData.get('phone')),
-        ownedSince: normalizeText(formData.get('ownedSince')),
-        repottedAt: normalizeText(formData.get('repottedAt')),
-        rating: numberOrNull(formData.get('rating')),
-        careDifficulty: numberOrNull(formData.get('careDifficulty')),
-        comment: normalizeText(formData.get('comment')),
-        agree: formData.has('agree'),
+        ok: true,
+        plant: {
+            id,
+            title,
+            fullTitle: title,
+            plantCode: normalizeText(readText(data, 'plantCode')),
+            light,
+            watering,
+            maxHeight,
+            addedAt: normalizeText(readText(data, 'addedAt')),
+            repotMonths,
+            repotMonth,
+            petSafe,
+            toxicNote: petSafe ? null : textOrNull(readText(data, 'toxicNote')),
+            image,
+            imageSmall: image,
+            imageAlt: title,
+            summary: description,
+            description,
+            careBySeason: buildCare(watering, light),
+        },
+    };
+}
+export function formDataToReview(data, careDifficulty) {
+    return {
+        authorName: textOrNull(readText(data, 'authorName')),
+        email: normalizeText(readText(data, 'email')),
+        phone: textOrNull(readText(data, 'phone')),
+        ownedSince: normalizeText(readText(data, 'ownedSince')),
+        repottedAt: normalizeText(readText(data, 'repottedAt')),
+        rating: parseOptionalNumber(readText(data, 'rating')),
+        careDifficulty,
+        comment: normalizeText(readText(data, 'comment')),
+        agree: data.has('agree'),
     };
 }
 export function fillForm(form, plant, baseHref) {
-    const months = plant.repotMonths ?? [plant.repotMonth];
-    form.elements.namedItem('id').value = plant.id;
-    form.elements.title.value = plant.title;
-    form.elements.plantCode.value = plant.plantCode ?? '';
-    form.elements.light.value = plant.light;
-    form.elements.waterDays.value = String(plant.watering);
-    form.elements.maxHeight.value = String(plant.maxHeight);
-    form.elements.addedAt.value = plant.addedAt ?? '';
-    form.elements.image.value = plant.image ? new URL(plant.image, baseHref).href : '';
-    form.elements.description.value = plant.description;
-    form.elements.petSafe.checked = plant.petSafe;
-    form.elements.toxicNote.value = plant.toxicNote ?? '';
-    for (const box of form.querySelectorAll('input[name="repotMonths"]')) {
-        box.checked = months.includes(Number(box.value));
+    requireInput(form, 'id').value = plant.id;
+    requireField(form, 'title').value = plant.title;
+    requireField(form, 'plantCode').value = plant.plantCode;
+    requireField(form, 'light').value = plant.light;
+    requireField(form, 'waterDays').value = String(plant.watering);
+    requireField(form, 'maxHeight').value = String(plant.maxHeight);
+    requireField(form, 'addedAt').value = plant.addedAt;
+    requireField(form, 'image').value = plant.image === '' ? '' : new URL(plant.image, baseHref).href;
+    requireField(form, 'description').value = plant.description;
+    requireInput(form, 'petSafe').checked = plant.petSafe;
+    requireField(form, 'toxicNote').value = plant.toxicNote ?? '';
+    for (const box of getFieldsByName(form, 'repotMonths')) {
+        if (box instanceof HTMLInputElement) {
+            box.checked = plant.repotMonths.includes(Number(box.value));
+        }
     }
 }
 //# sourceMappingURL=form-data.js.map
