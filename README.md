@@ -129,3 +129,20 @@ WEB-houseplants-project/
 Збірка: `npm install`, потім `npm run build`. Перевірка типів без запису файлів: `npm run typecheck`.
  
  
+ 
+## Лабораторна робота №12
+ 
+Переведення проєкту на TypeScript завершено:
+ 
+- у `src/` не лишилося жодного `.js`, у `tsconfig.json` прибрано `allowJs` і `checkJs`, додано `noEmitOnError`, тож помилка типів не дає створити файли в `js/`;
+- `src/guards.ts` – захисні перевірки `isLightLevel`, `isLightFilter`, `isSortKey`, `isSeason`, `isMonth`;
+- `src/form-values.ts` – читання значень `FormData` без приведення типів: `readText`, `readTexts`, `normalizeText`, `textOrNull`, `parseOptionalNumber`;
+- `src/dom.ts` – `requireElement` з перевіркою класу елемента через `instanceof`;
+- `src/card.ts`, `src/details.ts` – вставка шаблонів через `document.importNode`, властивості елементів `data`, `time`, `img`;
+- `src/actions.ts` – перелік `CARD_ACTIONS`, `isCardAction` і вичерпний `switch`;
+- `src/form-fields.ts`, `src/form-validation.ts`, `src/form-timing.ts`, `src/messages.ts` – типізована валідація; правила мають вид `value` або `group`;
+- `src/form-data.ts` – розбір форми повертає `ParseResult` з полем, у якому знайдено помилку;
+- поле «Максимальна висота» стало обов’язковим, бо в моделі `Plant` висота є числом;
+- `src/checks.ts` – перевірки через `console.assert` запускає `npm run checks`.
+ 
+ 

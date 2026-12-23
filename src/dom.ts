@@ -5,7 +5,7 @@ export function requireElement<T extends Element>(
 ): T;
 export function requireElement(
   selector: string,
-  type: new () => Element = Element,
+  type: new () => Element,
   root: ParentNode = document,
 ): Element {
   const element = root.querySelector(selector);
