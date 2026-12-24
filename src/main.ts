@@ -1,7 +1,6 @@
 import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
-import { describeNoResults, renderCatalog } from './catalog.js';
-import { applyFilters, calculateStats, countByLight } from './collection.js';
-import { plants } from './data.js';
+import { loadCatalog, showItems } from './catalog-loader.js';
+import type { CatalogView } from './catalog-loader.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import {
@@ -10,42 +9,47 @@ import {
   readStateFromUrl,
   writeStateToForm,
 } from './filters.js';
-import { formatLight, formatResultsCount } from './format.js';
 import { isFormField } from './form-fields.js';
-import { renderStats } from './stats.js';
+import { createMockService } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
+import type { Plant } from './types/plant.js';
  
 const form = requireElement('.filters', HTMLFormElement);
 const list = requireElement('.catalog-list', HTMLUListElement);
-const template = requireElement('#card-template', HTMLTemplateElement);
 const counter = requireElement('#favorites-counter', HTMLParagraphElement);
-const status = requireElement('#results-status', HTMLParagraphElement);
-const statsList = requireElement('.stats__list', HTMLDListElement);
  
 const favorites = new Set<string>();
+const view: CatalogView = {
+  list,
+  status: requireElement('#results-status', HTMLParagraphElement),
+  statsList: requireElement('.stats__list', HTMLDListElement),
+  template: requireElement('#card-template', HTMLTemplateElement),
+  favorites,
+};
+ 
+const service = createMockService();
+ 
 let state = readStateFromUrl(window.location.search);
+let cache: { query: string; items: readonly Plant[] } | null = null;
 writeStateToForm(form, state);
  
-function update(): void {
-  const visible = applyFilters(plants, state);
-  const lightLabel = state.light === 'all' ? null : formatLight(state.light);
-  renderCatalog(list, visible, template, {
-    query: state.query,
-    favorites,
-    emptyMessage: plants.length === 0
-      ? 'У каталозі поки немає рослин.'
-      : describeNoResults(state.query, lightLabel),
-    canReset: plants.length > 0,
-  });
-  renderStats(statsList, calculateStats(visible), countByLight(visible));
-  status.textContent = formatResultsCount(visible.length);
-  window.history.replaceState(null, '', buildStateUrl(state, window.location.href));
+async function refresh(): Promise<void> {
+  const requested = state;
+  window.history.replaceState(null, '', buildStateUrl(requested, window.location.href));
+  if (cache !== null && cache.query === requested.query) {
+    showItems(view, requested, cache.items);
+    return;
+  }
+  const items = await loadCatalog(service, view, requested);
+  if (items !== null) {
+    cache = { query: requested.query, items };
+  }
 }
  
 function setState(next: FilterState): void {
   state = next;
-  update();
+  void refresh();
 }
  
 function updateFromForm(): void {
@@ -83,5 +87,5 @@ list.addEventListener('click', createCatalogClickHandler({
 }));
  
 updateFavoritesCounter(counter, favorites);
-update();
+void refresh();
  
