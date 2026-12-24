@@ -1,7 +1,10 @@
 import { describeNoResults, renderCatalog } from './catalog.js';
 import { calculateStats, countByLight, filterByLight, getComparator, } from './collection.js';
+import { isAbortError, isTimeoutError } from './errors.js';
 import { formatLight, formatResultsCount } from './format.js';
+import { withTimeout } from './latest-request.js';
 import { renderStats } from './stats.js';
+export const REQUEST_TIMEOUT_MS = 5000;
 function showLoading(view) {
     view.list.setAttribute('aria-busy', 'true');
     view.status.textContent = 'Завантаження…';
@@ -19,26 +22,34 @@ export function showItems(view, state, items) {
     renderStats(view.statsList, calculateStats(visible), countByLight(visible));
     view.status.textContent = formatResultsCount(visible.length);
 }
-function showError(view) {
-    const message = 'Не вдалося завантажити каталог. Спробуйте пізніше.';
+function showError(view, error) {
+    const message = isTimeoutError(error)
+        ? 'Сервер відповідає надто довго. Спробуйте пізніше.'
+        : 'Не вдалося завантажити каталог. Спробуйте пізніше.';
     renderCatalog(view.list, [], view.template, { emptyMessage: message, canReset: false });
     renderStats(view.statsList, calculateStats([]), countByLight([]));
     view.status.textContent = message;
 }
-export async function loadCatalog(service, view, state) {
+export async function loadCatalog(service, view, state, outer) {
     showLoading(view);
+    const signal = withTimeout(outer, REQUEST_TIMEOUT_MS);
     try {
-        const items = await service.searchPlants(state.query);
+        const items = await service.searchPlants(state.query, signal);
         showItems(view, state, items);
         return items;
     }
     catch (error) {
-        showError(view);
+        if (isAbortError(error) && outer.aborted) {
+            return null;
+        }
+        showError(view, error);
         console.error(error);
         return null;
     }
     finally {
-        view.list.removeAttribute('aria-busy');
+        if (!outer.aborted) {
+            view.list.removeAttribute('aria-busy');
+        }
     }
 }
 //# sourceMappingURL=catalog-loader.js.map

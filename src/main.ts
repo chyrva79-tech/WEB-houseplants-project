@@ -10,6 +10,7 @@ import {
   writeStateToForm,
 } from './filters.js';
 import { isFormField } from './form-fields.js';
+import { createLatestRequest } from './latest-request.js';
 import { createMockService } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
@@ -29,6 +30,7 @@ const view: CatalogView = {
 };
  
 const service = createMockService();
+const nextSignal = createLatestRequest();
  
 let state = readStateFromUrl(window.location.search);
 let cache: { query: string; items: readonly Plant[] } | null = null;
@@ -37,11 +39,12 @@ writeStateToForm(form, state);
 async function refresh(): Promise<void> {
   const requested = state;
   window.history.replaceState(null, '', buildStateUrl(requested, window.location.href));
+  const signal = nextSignal();
   if (cache !== null && cache.query === requested.query) {
     showItems(view, requested, cache.items);
     return;
   }
-  const items = await loadCatalog(service, view, requested);
+  const items = await loadCatalog(service, view, requested, signal);
   if (items !== null) {
     cache = { query: requested.query, items };
   }

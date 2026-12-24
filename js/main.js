@@ -4,6 +4,7 @@ import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { buildStateUrl, readFilterState, readStateFromUrl, writeStateToForm, } from './filters.js';
 import { isFormField } from './form-fields.js';
+import { createLatestRequest } from './latest-request.js';
 import { createMockService } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const form = requireElement('.filters', HTMLFormElement);
@@ -18,17 +19,19 @@ const view = {
     favorites,
 };
 const service = createMockService();
+const nextSignal = createLatestRequest();
 let state = readStateFromUrl(window.location.search);
 let cache = null;
 writeStateToForm(form, state);
 async function refresh() {
     const requested = state;
     window.history.replaceState(null, '', buildStateUrl(requested, window.location.href));
+    const signal = nextSignal();
     if (cache !== null && cache.query === requested.query) {
         showItems(view, requested, cache.items);
         return;
     }
-    const items = await loadCatalog(service, view, requested);
+    const items = await loadCatalog(service, view, requested, signal);
     if (items !== null) {
         cache = { query: requested.query, items };
     }
