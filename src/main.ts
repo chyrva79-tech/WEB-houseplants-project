@@ -1,6 +1,8 @@
 ﻿import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
 import { loadCatalog, showItems } from './catalog-loader.js';
 import type { CatalogView } from './catalog-view.js';
+import { readDataSource } from './config.js';
+import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import {
@@ -11,7 +13,6 @@ import {
 } from './filters.js';
 import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Plant } from './types/plant.js';
@@ -33,7 +34,10 @@ const view: CatalogView = {
   favorites,
 };
  
-const service = createMockService(readMockOptions(window.location.search));
+const service = createService(
+  readDataSource(new URL(window.location.href)),
+  window.location.search,
+);
 const nextSignal = createLatestRequest();
  
 let state = readStateFromUrl(window.location.search);

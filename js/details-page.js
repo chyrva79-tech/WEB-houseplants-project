@@ -1,10 +1,10 @@
-import { REQUEST_TIMEOUT_MS, RETRY_ATTEMPTS, RETRY_BASE_DELAY_MS } from './config.js';
+import { REQUEST_TIMEOUT_MS, RETRY_ATTEMPTS, RETRY_BASE_DELAY_MS, readDataSource } from './config.js';
+import { createService } from './create-service.js';
 import { loadDetails } from './details-loader.js';
 import { renderDetailsState } from './details-view.js';
 import { readIdParam, requireElement } from './dom.js';
 import { isAbortError, NotFoundError } from './errors.js';
 import { withTimeout } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
 import { toErrorState } from './load-state.js';
 import { retry } from './retry.js';
 const root = requireElement('#details-root', HTMLElement);
@@ -21,7 +21,7 @@ const view = {
     relatedSection: requireElement('#related', HTMLElement),
     relatedList: requireElement('#related-list', HTMLUListElement),
 };
-const service = createMockService(readMockOptions(window.location.search));
+const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 const controller = new AbortController();
 window.addEventListener('pagehide', () => controller.abort());
 async function showPage() {

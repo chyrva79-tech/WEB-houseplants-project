@@ -158,3 +158,17 @@ WEB-houseplants-project/
 Режим налагодження задається в адресі: `?delay=800` (фіксована затримка, мс) і `?failureRate=0.5` (імовірність збою від 0 до 1), наприклад `index.html?delay=800&failureRate=0.3`.
  
  
+## Лабораторна робота №14
+ 
+Каталог і сторінка деталей читають дані з REST API замість імітації:
+ 
+- `api/db.json` – колекції `plants` (12 рослин) і `tips` (7 порад); сервер `json-server` запускається командою `npm run api` на `http://localhost:3000`;
+- `src/http-service.ts` – клієнт `createHttpService`, що реалізує `PlantService`: адреси будує `buildUrl`, пошук виконується на сервері умовою `_where`, тіло читається методом `text()` і розбирається функціями з лабораторної роботи №13;
+- `src/errors.ts` – нові класи `HttpError`, `NetworkError`, `ParseError`;
+- `src/retry.ts` – `retry` з експоненційною затримкою й випадковою складовою, `isRetryable` повторює лише помилки мережі, коди 5xx і 429 та тайм-аут;
+- `src/load-state.ts` – розрізнюване об’єднання `LoadState`, `describeError`, `toListState`;
+- `src/catalog-view.ts`, `src/details-view.ts` – скелетні картки, порожній стан, помилка з кнопкою «Спробувати ще раз», стан «не знайдено»;
+- `src/config.ts`, `src/create-service.ts` – вибір джерела даних: на `localhost` і `127.0.0.1` працює API, в інших випадках (GitHub Pages) – імітація; параметр `?source=api` або `?source=mock` має пріоритет.
+ 
+Для розробки потрібні три процеси: `npm run watch`, `npm run api` і Live Server. Режим налагодження імітації з лабораторної роботи №13 (`?delay`, `?failureRate`) діє з `?source=mock`, наприклад `index.html?source=mock&failureRate=0.5`.
+ 

@@ -1,11 +1,12 @@
 import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
 import { loadCatalog, showItems } from './catalog-loader.js';
+import { readDataSource } from './config.js';
+import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { buildStateUrl, readFilterState, readStateFromUrl, writeStateToForm, } from './filters.js';
 import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const form = requireElement('.filters', HTMLFormElement);
 const list = requireElement('.catalog-list', HTMLUListElement);
@@ -22,7 +23,7 @@ const view = {
     retryButton: requireElement('#catalog-retry', HTMLButtonElement),
     favorites,
 };
-const service = createMockService(readMockOptions(window.location.search));
+const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 const nextSignal = createLatestRequest();
 let state = readStateFromUrl(window.location.search);
 let cache = null;
