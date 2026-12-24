@@ -61,3 +61,26 @@ export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): 
   };
 }
  
+function parseNumberParam(value: string | null): number | null {
+  if (value === null || value.trim() === '') {
+    return null;
+  }
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+ 
+export function readMockOptions(search: string): MockOptions {
+  const params = new URLSearchParams(search);
+  const fixedDelay = parseNumberParam(params.get('delay'));
+  const failureRate = parseNumberParam(params.get('failureRate'));
+  const options: MockOptions = { ...DEFAULT_MOCK_OPTIONS };
+  if (fixedDelay !== null && fixedDelay >= 0) {
+    options.minDelayMs = fixedDelay;
+    options.maxDelayMs = fixedDelay;
+  }
+  if (failureRate !== null && failureRate >= 0 && failureRate <= 1) {
+    options.failureRate = failureRate;
+  }
+  return options;
+}
+ 

@@ -11,7 +11,7 @@ import {
 } from './filters.js';
 import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService } from './mock-service.js';
+import { createMockService, readMockOptions } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Plant } from './types/plant.js';
@@ -29,7 +29,7 @@ const view: CatalogView = {
   favorites,
 };
  
-const service = createMockService();
+const service = createMockService(readMockOptions(window.location.search));
 const nextSignal = createLatestRequest();
  
 let state = readStateFromUrl(window.location.search);

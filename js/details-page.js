@@ -4,7 +4,7 @@ import { createLoadError, renderDetails } from './details.js';
 import { renderRelated, renderTips } from './details-view.js';
 import { isAbortError, isTimeoutError, NotFoundError } from './errors.js';
 import { withTimeout } from './latest-request.js';
-import { createMockService } from './mock-service.js';
+import { createMockService, readMockOptions } from './mock-service.js';
 const SITE_NAME = 'Зелений дім';
 const REQUEST_TIMEOUT_MS = 5000;
 const root = requireElement('#details-root', HTMLElement);
@@ -17,7 +17,7 @@ const tipsSection = requireElement('#tips', HTMLElement);
 const tipsContent = requireElement('#tips-content', HTMLDivElement);
 const relatedSection = requireElement('#related', HTMLElement);
 const relatedList = requireElement('#related-list', HTMLUListElement);
-const service = createMockService();
+const service = createMockService(readMockOptions(window.location.search));
 const controller = new AbortController();
 window.addEventListener('pagehide', () => controller.abort());
 function showFailure(title) {

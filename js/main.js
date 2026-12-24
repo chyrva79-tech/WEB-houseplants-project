@@ -5,7 +5,7 @@ import { requireElement } from './dom.js';
 import { buildStateUrl, readFilterState, readStateFromUrl, writeStateToForm, } from './filters.js';
 import { isFormField } from './form-fields.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService } from './mock-service.js';
+import { createMockService, readMockOptions } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const form = requireElement('.filters', HTMLFormElement);
 const list = requireElement('.catalog-list', HTMLUListElement);
@@ -18,7 +18,7 @@ const view = {
     template: requireElement('#card-template', HTMLTemplateElement),
     favorites,
 };
-const service = createMockService();
+const service = createMockService(readMockOptions(window.location.search));
 const nextSignal = createLatestRequest();
 let state = readStateFromUrl(window.location.search);
 let cache = null;
