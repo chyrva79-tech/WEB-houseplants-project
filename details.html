@@ -47,7 +47,9 @@
       </ol>
     </nav>
  
-    <div id="details-root">
+    <p class="catalog__status" id="details-status" role="status"></p>
+ 
+    <div id="details-root" aria-busy="true">
       <noscript>
         <p>Сторінка формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб переглянути рослину.</p>
       </noscript>
@@ -63,6 +65,8 @@
             <li><a href="#description">Опис</a></li>
             <li><a href="#characteristics">Характеристики</a></li>
             <li><a href="#seasons">Догляд за сезонами</a></li>
+            <li><a href="#tips">Поради</a></li>
+            <li><a href="#related">Схожі рослини</a></li>
             <li><a href="#review">Відгук</a></li>
           </ul>
         </nav>
@@ -102,6 +106,43 @@
         </section>
       </article>
     </template>
+ 
+    <div class="plant-details plant-details--extra">
+      <section id="tips" aria-labelledby="tips-title" hidden>
+        <h2 id="tips-title">Поради з догляду</h2>
+        <div id="tips-content"></div>
+      </section>
+ 
+      <section id="related" aria-labelledby="related-title" hidden>
+        <h2 id="related-title">Схожі рослини</h2>
+        <ul class="catalog-list" id="related-list"></ul>
+      </section>
+    </div>
+ 
+      <template id="card-template">
+        <li class="catalog-list__item">
+          <article class="plant-card">
+            <h2 class="plant-card__title"><a class="plant-card__link" href="details.html"></a></h2>
+            <p class="plant-card__media">
+              <img class="plant-card__image" sizes="(max-width: 600px) 320px, 800px"
+                   width="320" height="240" alt="" loading="lazy">
+            </p>
+            <p class="plant-card__badge"></p>
+            <p class="plant-card__meta">Максимальна висота: до <span class="plant-card__height"></span></p>
+            <p class="plant-card__meta">Пересадка: <time class="plant-card__repot" datetime="2027-01"></time></p>
+            <p class="plant-card__text"></p>
+            <div class="plant-card__actions">
+              <button type="button" class="button button--secondary plant-card__action" data-action="favorite" aria-pressed="false">У вибране</button>
+              <button type="button" class="button button--secondary plant-card__action" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+              <p class="plant-card__description" hidden></p>
+            </div>
+            <div class="plant-card__footer">
+              <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="0"></data></p>
+              <p class="plant-card__pet"></p>
+            </div>
+          </article>
+        </li>
+      </template>
  
     <div class="plant-details plant-details--review">
       <section id="review" aria-labelledby="review-title">

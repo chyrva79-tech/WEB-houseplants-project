@@ -107,6 +107,25 @@ export function createNotFound(): HTMLElement {
   return section;
 }
  
+export function createLoadError(timedOut: boolean): HTMLElement {
+  const section = document.createElement('section');
+  section.className = 'not-found';
+  const title = document.createElement('h1');
+  title.textContent = 'Не вдалося завантажити рослину';
+  const text = document.createElement('p');
+  text.textContent = timedOut
+    ? 'Сервер відповідає надто довго. Спробуйте оновити сторінку пізніше.'
+    : 'Сервіс тимчасово недоступний. Спробуйте оновити сторінку пізніше.';
+  const back = document.createElement('p');
+  const link = document.createElement('a');
+  link.href = 'index.html';
+  link.className = 'button button--secondary';
+  link.textContent = 'Повернутися до каталогу';
+  back.append(link);
+  section.append(title, text, back);
+  return section;
+}
+ 
 export function renderDetails(
   root: HTMLElement,
   result: LookupResult,
