@@ -16,6 +16,10 @@ const view = {
     status: requireElement('#results-status', HTMLParagraphElement),
     statsList: requireElement('.stats__list', HTMLDListElement),
     template: requireElement('#card-template', HTMLTemplateElement),
+    skeletonTemplate: requireElement('#skeleton-template', HTMLTemplateElement),
+    errorBox: requireElement('#catalog-error', HTMLElement),
+    errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
+    retryButton: requireElement('#catalog-retry', HTMLButtonElement),
     favorites,
 };
 const service = createMockService(readMockOptions(window.location.search));
@@ -60,6 +64,10 @@ form.addEventListener('submit', (event) => {
 });
 form.addEventListener('reset', () => {
     setState({ ...DEFAULT_STATE });
+});
+view.retryButton.addEventListener('click', () => {
+    cache = null;
+    void refresh();
 });
 list.addEventListener('click', createCatalogClickHandler({
     list,

@@ -1,0 +1,103 @@
+@layer components {
+  .catalog__error {
+    margin-block-end: var(--space-l);
+    padding: var(--space-m);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+ 
+  .catalog__error-text {
+    margin-block: 0 var(--space-s);
+    color: var(--color-error);
+    font-weight: 600;
+  }
+ 
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+ 
+  .skeleton {
+    display: block;
+    border-radius: var(--radius-s);
+    background-color: var(--color-row);
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+  }
+ 
+  .plant-card--skeleton {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+    min-block-size: 39.5rem;
+  }
+ 
+  .skeleton--title {
+    block-size: 1.6rem;
+    inline-size: 60%;
+  }
+ 
+  .skeleton--image {
+    aspect-ratio: 4 / 3;
+    inline-size: 100%;
+  }
+ 
+  .skeleton--badge {
+    block-size: 1.8rem;
+    inline-size: 55%;
+    border-radius: 999px;
+  }
+ 
+  .skeleton--line {
+    block-size: 1rem;
+    inline-size: 85%;
+  }
+ 
+  .skeleton--short {
+    inline-size: 45%;
+  }
+ 
+  .skeleton--text {
+    block-size: 4rem;
+  }
+ 
+  .details-skeleton {
+    display: grid;
+    gap: var(--space-m);
+    padding-block: var(--space-m);
+  }
+ 
+  .skeleton--heading {
+    block-size: 2.4rem;
+    inline-size: 50%;
+  }
+ 
+  .skeleton--paragraph {
+    block-size: 1.2rem;
+    inline-size: 90%;
+  }
+ 
+  .skeleton--hero {
+    block-size: 18rem;
+    inline-size: min(100%, 28rem);
+  }
+ 
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+ 
+    50% {
+      opacity: 0.45;
+    }
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
+}
+ 

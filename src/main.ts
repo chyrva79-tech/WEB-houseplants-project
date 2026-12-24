@@ -1,6 +1,6 @@
-import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
+﻿import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
 import { loadCatalog, showItems } from './catalog-loader.js';
-import type { CatalogView } from './catalog-loader.js';
+import type { CatalogView } from './catalog-view.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import {
@@ -26,6 +26,10 @@ const view: CatalogView = {
   status: requireElement('#results-status', HTMLParagraphElement),
   statsList: requireElement('.stats__list', HTMLDListElement),
   template: requireElement('#card-template', HTMLTemplateElement),
+  skeletonTemplate: requireElement('#skeleton-template', HTMLTemplateElement),
+  errorBox: requireElement('#catalog-error', HTMLElement),
+  errorText: requireElement('#catalog-error-text', HTMLParagraphElement),
+  retryButton: requireElement('#catalog-retry', HTMLButtonElement),
   favorites,
 };
  
@@ -80,6 +84,11 @@ form.addEventListener('submit', (event) => {
  
 form.addEventListener('reset', () => {
   setState({ ...DEFAULT_STATE });
+});
+ 
+view.retryButton.addEventListener('click', () => {
+  cache = null;
+  void refresh();
 });
  
 list.addEventListener('click', createCatalogClickHandler({

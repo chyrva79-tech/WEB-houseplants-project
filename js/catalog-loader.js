@@ -1,55 +1,28 @@
-import { describeNoResults, renderCatalog } from './catalog.js';
-import { calculateStats, countByLight, filterByLight, getComparator, } from './collection.js';
-import { isAbortError, isTimeoutError } from './errors.js';
-import { formatLight, formatResultsCount } from './format.js';
+import { renderCatalogState } from './catalog-view.js';
+import { filterByLight, getComparator } from './collection.js';
+import { REQUEST_TIMEOUT_MS, RETRY_ATTEMPTS, RETRY_BASE_DELAY_MS } from './config.js';
+import { isAbortError } from './errors.js';
 import { withTimeout } from './latest-request.js';
-import { renderStats } from './stats.js';
-export const REQUEST_TIMEOUT_MS = 5000;
-function showLoading(view) {
-    view.list.setAttribute('aria-busy', 'true');
-    view.status.textContent = 'Завантаження…';
+import { toErrorState, toListState } from './load-state.js';
+import { retry } from './retry.js';
+export function showItems(view, filter, items) {
+    const visible = filterByLight(items, filter.light).toSorted(getComparator(filter.sort));
+    renderCatalogState(view, toListState(visible), filter);
 }
-export function showItems(view, state, items) {
-    view.list.removeAttribute('aria-busy');
-    const visible = filterByLight(items, state.light).toSorted(getComparator(state.sort));
-    const lightLabel = state.light === 'all' ? null : formatLight(state.light);
-    renderCatalog(view.list, visible, view.template, {
-        query: state.query,
-        favorites: view.favorites,
-        emptyMessage: describeNoResults(state.query, lightLabel),
-        canReset: true,
-    });
-    renderStats(view.statsList, calculateStats(visible), countByLight(visible));
-    view.status.textContent = formatResultsCount(visible.length);
-}
-function showError(view, error) {
-    const message = isTimeoutError(error)
-        ? 'Сервер відповідає надто довго. Спробуйте пізніше.'
-        : 'Не вдалося завантажити каталог. Спробуйте пізніше.';
-    renderCatalog(view.list, [], view.template, { emptyMessage: message, canReset: false });
-    renderStats(view.statsList, calculateStats([]), countByLight([]));
-    view.status.textContent = message;
-}
-export async function loadCatalog(service, view, state, outer) {
-    showLoading(view);
-    const signal = withTimeout(outer, REQUEST_TIMEOUT_MS);
+export async function loadCatalog(service, view, filter, outer) {
+    renderCatalogState(view, { status: 'loading' }, filter);
     try {
-        const items = await service.searchPlants(state.query, signal);
-        showItems(view, state, items);
+        const items = await retry(() => service.searchPlants(filter.query, withTimeout(outer, REQUEST_TIMEOUT_MS)), { attempts: RETRY_ATTEMPTS, baseDelayMs: RETRY_BASE_DELAY_MS, signal: outer });
+        showItems(view, filter, items);
         return items;
     }
     catch (error) {
         if (isAbortError(error) && outer.aborted) {
             return null;
         }
-        showError(view, error);
         console.error(error);
+        renderCatalogState(view, toErrorState(error), filter);
         return null;
-    }
-    finally {
-        if (!outer.aborted) {
-            view.list.removeAttribute('aria-busy');
-        }
     }
 }
 //# sourceMappingURL=catalog-loader.js.map

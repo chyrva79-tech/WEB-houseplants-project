@@ -1,5 +1,8 @@
 import { createCard } from './card.js';
+import type { DetailsData } from './details-loader.js';
+import { createLoadError, createNotFound, renderDetails } from './details.js';
 import { requireElement } from './dom.js';
+import type { LoadState } from './load-state.js';
 import type { Plant } from './types/plant.js';
 import type { Tip } from './types/tip.js';
  
@@ -54,5 +57,71 @@ export function renderRelated(
     return;
   }
   list.replaceChildren(...cards);
+}
+ 
+const SITE_NAME = 'Зелений дім';
+ 
+export interface DetailsView {
+  root: HTMLElement;
+  template: HTMLTemplateElement;
+  cardTemplate: HTMLTemplateElement;
+  skeletonTemplate: HTMLTemplateElement;
+  crumb: HTMLAnchorElement;
+  review: HTMLElement;
+  status: HTMLElement;
+  tipsSection: HTMLElement;
+  tipsContent: HTMLElement;
+  relatedSection: HTMLElement;
+  relatedList: HTMLUListElement;
+}
+ 
+function showFailure(view: DetailsView, title: string): void {
+  document.title = `${title} – ${SITE_NAME}`;
+  view.crumb.textContent = title;
+  view.review.hidden = true;
+  view.tipsSection.hidden = true;
+  view.relatedSection.hidden = true;
+  view.status.textContent = '';
+  view.root.removeAttribute('aria-busy');
+}
+ 
+export function renderDetailsState(view: DetailsView, state: LoadState<DetailsData>): void {
+  switch (state.status) {
+    case 'loading':
+      view.root.setAttribute('aria-busy', 'true');
+      view.root.replaceChildren(document.importNode(view.skeletonTemplate.content, true));
+      view.review.hidden = true;
+      view.tipsSection.hidden = true;
+      view.relatedSection.hidden = true;
+      view.status.textContent = 'Завантаження…';
+      break;
+    case 'success': {
+      const { plant, tips, related } = state.data;
+      renderDetails(view.root, { status: 'found', item: plant }, view.template);
+      renderTips(view.tipsContent, tips);
+      renderRelated(view.relatedList, related, view.cardTemplate);
+      view.tipsSection.hidden = false;
+      view.relatedSection.hidden = false;
+      document.title = `${plant.fullTitle} – ${SITE_NAME}`;
+      view.crumb.textContent = plant.title;
+      view.crumb.href = `details.html?id=${encodeURIComponent(plant.id)}`;
+      view.review.hidden = false;
+      view.status.textContent = '';
+      view.root.removeAttribute('aria-busy');
+      break;
+    }
+    case 'empty':
+      view.root.replaceChildren(createNotFound());
+      showFailure(view, 'Рослину не знайдено');
+      break;
+    case 'error':
+      view.root.replaceChildren(createLoadError(state));
+      showFailure(view, 'Помилка завантаження');
+      break;
+    default: {
+      const unreachable: never = state;
+      throw new Error(`Невідомий стан ${String(unreachable)}`);
+    }
+  }
 }
  

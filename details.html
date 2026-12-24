@@ -7,6 +7,7 @@
   <meta name="description" content="Монстера делікатесна: опис, вимоги до світла, частота поливу та догляд за сезонами.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/states.css">
   <script type="module" src="js/details-page.js"></script>
   <script type="module" src="js/feedback.js"></script>
 </head>
@@ -54,6 +55,15 @@
         <p>Сторінка формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб переглянути рослину.</p>
       </noscript>
     </div>
+ 
+    <template id="details-skeleton-template">
+      <div class="details-skeleton" aria-hidden="true">
+        <span class="skeleton skeleton--heading"></span>
+        <span class="skeleton skeleton--paragraph"></span>
+        <span class="skeleton skeleton--paragraph skeleton--short"></span>
+        <span class="skeleton skeleton--hero"></span>
+      </div>
+    </template>
  
     <template id="details-template">
       <article class="plant-details">

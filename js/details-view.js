@@ -1,4 +1,5 @@
 import { createCard } from './card.js';
+import { createLoadError, createNotFound, renderDetails } from './details.js';
 import { requireElement } from './dom.js';
 export const RELATED_LIMIT = 3;
 function createTipItem(tip) {
@@ -44,5 +45,54 @@ export function renderRelated(list, related, template) {
         return;
     }
     list.replaceChildren(...cards);
+}
+const SITE_NAME = 'Зелений дім';
+function showFailure(view, title) {
+    document.title = `${title} – ${SITE_NAME}`;
+    view.crumb.textContent = title;
+    view.review.hidden = true;
+    view.tipsSection.hidden = true;
+    view.relatedSection.hidden = true;
+    view.status.textContent = '';
+    view.root.removeAttribute('aria-busy');
+}
+export function renderDetailsState(view, state) {
+    switch (state.status) {
+        case 'loading':
+            view.root.setAttribute('aria-busy', 'true');
+            view.root.replaceChildren(document.importNode(view.skeletonTemplate.content, true));
+            view.review.hidden = true;
+            view.tipsSection.hidden = true;
+            view.relatedSection.hidden = true;
+            view.status.textContent = 'Завантаження…';
+            break;
+        case 'success': {
+            const { plant, tips, related } = state.data;
+            renderDetails(view.root, { status: 'found', item: plant }, view.template);
+            renderTips(view.tipsContent, tips);
+            renderRelated(view.relatedList, related, view.cardTemplate);
+            view.tipsSection.hidden = false;
+            view.relatedSection.hidden = false;
+            document.title = `${plant.fullTitle} – ${SITE_NAME}`;
+            view.crumb.textContent = plant.title;
+            view.crumb.href = `details.html?id=${encodeURIComponent(plant.id)}`;
+            view.review.hidden = false;
+            view.status.textContent = '';
+            view.root.removeAttribute('aria-busy');
+            break;
+        }
+        case 'empty':
+            view.root.replaceChildren(createNotFound());
+            showFailure(view, 'Рослину не знайдено');
+            break;
+        case 'error':
+            view.root.replaceChildren(createLoadError(state));
+            showFailure(view, 'Помилка завантаження');
+            break;
+        default: {
+            const unreachable = state;
+            throw new Error(`Невідомий стан ${String(unreachable)}`);
+        }
+    }
 }
 //# sourceMappingURL=details-view.js.map

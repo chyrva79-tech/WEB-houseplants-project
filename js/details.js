@@ -73,22 +73,30 @@ export function createNotFound() {
     section.append(title, text, back);
     return section;
 }
-export function createLoadError(timedOut) {
+export function createLoadError(info) {
     const section = document.createElement('section');
     section.className = 'not-found';
+    section.setAttribute('role', 'alert');
     const title = document.createElement('h1');
     title.textContent = 'Не вдалося завантажити рослину';
     const text = document.createElement('p');
-    text.textContent = timedOut
-        ? 'Сервер відповідає надто довго. Спробуйте оновити сторінку пізніше.'
-        : 'Сервіс тимчасово недоступний. Спробуйте оновити сторінку пізніше.';
-    const back = document.createElement('p');
+    text.textContent = info.message;
+    const actions = document.createElement('p');
+    actions.className = 'not-found__actions';
+    if (info.canRetry) {
+        const retryButton = document.createElement('button');
+        retryButton.type = 'button';
+        retryButton.className = 'button button--primary';
+        retryButton.dataset.action = 'retry';
+        retryButton.textContent = 'Спробувати ще раз';
+        actions.append(retryButton, ' ');
+    }
     const link = document.createElement('a');
     link.href = 'index.html';
     link.className = 'button button--secondary';
     link.textContent = 'Повернутися до каталогу';
-    back.append(link);
-    section.append(title, text, back);
+    actions.append(link);
+    section.append(title, text, actions);
     return section;
 }
 export function renderDetails(root, result, template) {
