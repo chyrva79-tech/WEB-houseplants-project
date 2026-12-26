@@ -7,6 +7,7 @@
   <meta name="description" content="Каталог кімнатних рослин: вимоги до світла, частота поливу, висота та безпечність для тварин.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/states.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -74,13 +75,31 @@
         <dl class="stats__list"></dl>
       </section>
  
-      <p class="catalog__status" id="results-status" role="status">Знайдено 12 рослин</p>
+      <p class="catalog__status" id="results-status" role="status">Завантаження…</p>
+ 
+      <div class="catalog__error" id="catalog-error" role="alert" hidden>
+        <p class="catalog__error-text" id="catalog-error-text"></p>
+        <button class="button button--primary" type="button" id="catalog-retry">Спробувати ще раз</button>
+      </div>
  
       <ul class="catalog-list" aria-label="Список рослин"></ul>
  
       <noscript>
         <p class="catalog__noscript">Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб переглянути рослини.</p>
       </noscript>
+ 
+      <template id="skeleton-template">
+        <li class="catalog-list__item catalog-list__item--skeleton" aria-hidden="true">
+          <div class="plant-card plant-card--skeleton">
+            <span class="skeleton skeleton--title"></span>
+            <span class="skeleton skeleton--image"></span>
+            <span class="skeleton skeleton--badge"></span>
+            <span class="skeleton skeleton--line"></span>
+            <span class="skeleton skeleton--line skeleton--short"></span>
+            <span class="skeleton skeleton--text"></span>
+          </div>
+        </li>
+      </template>
  
       <template id="card-template">
         <li class="catalog-list__item">
@@ -111,7 +130,7 @@
     <article id="about" class="about" aria-labelledby="about-title">
       <h2 class="about__title" id="about-title">Про мене</h2>
       <p class="about__media">
-        <img class="about__photo" src="images/avatar.jpg" width="220" height="300"
+        <img class="about__photo" src="images/Avatar.jpg" width="220" height="300"
              alt="Фото автора — Чирва Данііл"
              title="Чирва Данііл"
              loading="lazy">
