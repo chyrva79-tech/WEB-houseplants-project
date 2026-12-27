@@ -35,7 +35,9 @@
  
   <main class="page">
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
-      <h1 class="catalog__title" id="catalog-title">Кімнатні рослини</h1>
+      <h1 class="catalog__title" id="catalog-title" tabindex="-1">Кімнатні рослини</h1>
+ 
+      <p class="notice" id="notice" role="status" hidden></p>
  
       <form class="filters" action="index.html" method="get" aria-label="Фільтри каталогу">
         <fieldset class="filters__group">
@@ -71,7 +73,7 @@
       </form>
  
       <section class="stats" aria-labelledby="stats-title">
-        <h2 class="stats__title" id="stats-title">Статистика відібраних рослин</h2>
+        <h2 class="stats__title" id="stats-title">Статистика рослин на сторінці</h2>
         <dl class="stats__list"></dl>
       </section>
  
@@ -83,6 +85,8 @@
       </div>
  
       <ul class="catalog-list" aria-label="Список рослин"></ul>
+ 
+      <nav class="pagination" id="pagination" aria-label="Сторінки каталогу" hidden></nav>
  
       <noscript>
         <p class="catalog__noscript">Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб переглянути рослини.</p>
@@ -130,7 +134,7 @@
     <article id="about" class="about" aria-labelledby="about-title">
       <h2 class="about__title" id="about-title">Про мене</h2>
       <p class="about__media">
-        <img class="about__photo" src="images/Avatar.jpg" width="220" height="300"
+        <img class="about__photo" src="images/avatar.jpg" width="220" height="300"
              alt="Фото автора — Чирва Данііл"
              title="Чирва Данііл"
              loading="lazy">

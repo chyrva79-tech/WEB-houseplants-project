@@ -6,8 +6,10 @@ import { readIdParam, requireElement } from './dom.js';
 import { isAbortError, NotFoundError } from './errors.js';
 import { withTimeout } from './latest-request.js';
 import { toErrorState } from './load-state.js';
+import { showNotice } from './notice.js';
 import { retry } from './retry.js';
 const root = requireElement('#details-root', HTMLElement);
+showNotice(requireElement('#notice', HTMLParagraphElement));
 const view = {
     root,
     template: requireElement('#details-template', HTMLTemplateElement),

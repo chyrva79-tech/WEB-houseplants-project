@@ -110,3 +110,7 @@ export function formatResultsCount(count: number): string {
   return `Знайдено ${count} ${pluralize(count, PLANT_FORMS)}`;
 }
  
+export function formatPageStatus(total: number, page: number, pages: number): string {
+  return `${formatResultsCount(total)}. Сторінка ${page} з ${pages}`;
+}
+ 

@@ -1,10 +1,11 @@
 import { describeNoResults, renderCatalog } from './catalog.js';
 import { calculateStats, countByLight } from './collection.js';
 import { requireElement } from './dom.js';
-import { formatLight, formatResultsCount } from './format.js';
+import { formatLight, formatPageStatus, formatResultsCount } from './format.js';
 import type { LoadState } from './load-state.js';
 import { renderStats } from './stats.js';
-import type { FilterState } from './types/filter-state.js';
+import { renderPagination } from './pagination-view.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { Plant } from './types/plant.js';
  
 export const SKELETON_COUNT = 6;
@@ -18,6 +19,7 @@ export interface CatalogView {
   errorBox: HTMLElement;
   errorText: HTMLElement;
   retryButton: HTMLButtonElement;
+  pagination: HTMLElement;
   favorites: ReadonlySet<string>;
 }
  
@@ -34,8 +36,8 @@ function renderEmptyStats(view: CatalogView): void {
  
 export function renderCatalogState(
   view: CatalogView,
-  state: LoadState<readonly Plant[]>,
-  filter: FilterState,
+  state: LoadState<Page<Plant>>,
+  filter: CatalogQuery,
 ): void {
   view.errorBox.hidden = state.status !== 'error';
   switch (state.status) {
@@ -46,12 +48,13 @@ export function renderCatalogState(
       break;
     case 'success':
       view.list.removeAttribute('aria-busy');
-      renderCatalog(view.list, state.data, view.template, {
+      renderCatalog(view.list, state.data.data, view.template, {
         query: filter.query,
         favorites: view.favorites,
       });
-      renderStats(view.statsList, calculateStats(state.data), countByLight(state.data));
-      view.status.textContent = formatResultsCount(state.data.length);
+      renderStats(view.statsList, calculateStats(state.data.data), countByLight(state.data.data));
+      renderPagination(view.pagination, filter, state.data.page, state.data.pages);
+      view.status.textContent = formatPageStatus(state.data.total, state.data.page, state.data.pages);
       break;
     case 'empty': {
       view.list.removeAttribute('aria-busy');
@@ -61,6 +64,7 @@ export function renderCatalogState(
         canReset: true,
       });
       renderEmptyStats(view);
+      renderPagination(view.pagination, filter, 1, 0);
       view.status.textContent = formatResultsCount(0);
       break;
     }
@@ -68,6 +72,7 @@ export function renderCatalogState(
       view.list.removeAttribute('aria-busy');
       view.list.replaceChildren();
       renderEmptyStats(view);
+      renderPagination(view.pagination, filter, 1, 0);
       view.status.textContent = '';
       view.errorText.textContent = state.message;
       view.retryButton.hidden = !state.canRetry;

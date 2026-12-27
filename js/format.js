@@ -85,4 +85,7 @@ export function formatAverageDays(days) {
 export function formatResultsCount(count) {
     return `Знайдено ${count} ${pluralize(count, PLANT_FORMS)}`;
 }
+export function formatPageStatus(total, page, pages) {
+    return `${formatResultsCount(total)}. Сторінка ${page} з ${pages}`;
+}
 //# sourceMappingURL=format.js.map

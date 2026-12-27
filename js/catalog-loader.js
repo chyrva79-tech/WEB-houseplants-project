@@ -1,27 +1,28 @@
 import { renderCatalogState } from './catalog-view.js';
-import { filterByLight, getComparator } from './collection.js';
 import { REQUEST_TIMEOUT_MS, RETRY_ATTEMPTS, RETRY_BASE_DELAY_MS } from './config.js';
 import { isAbortError } from './errors.js';
 import { withTimeout } from './latest-request.js';
-import { toErrorState, toListState } from './load-state.js';
+import { toErrorState } from './load-state.js';
 import { retry } from './retry.js';
-export function showItems(view, filter, items) {
-    const visible = filterByLight(items, filter.light).toSorted(getComparator(filter.sort));
-    renderCatalogState(view, toListState(visible), filter);
-}
-export async function loadCatalog(service, view, filter, outer) {
-    renderCatalogState(view, { status: 'loading' }, filter);
+export async function loadCatalog(service, view, query, outer) {
+    renderCatalogState(view, { status: 'loading' }, query);
     try {
-        const items = await retry(() => service.searchPlants(filter.query, withTimeout(outer, REQUEST_TIMEOUT_MS)), { attempts: RETRY_ATTEMPTS, baseDelayMs: RETRY_BASE_DELAY_MS, signal: outer });
-        showItems(view, filter, items);
-        return items;
+        const page = await retry(() => service.getPage(query, withTimeout(outer, REQUEST_TIMEOUT_MS)), { attempts: RETRY_ATTEMPTS, baseDelayMs: RETRY_BASE_DELAY_MS, signal: outer });
+        const normalized = { ...query, page: page.page };
+        if (page.data.length === 0) {
+            renderCatalogState(view, { status: 'empty' }, normalized);
+        }
+        else {
+            renderCatalogState(view, { status: 'success', data: page }, normalized);
+        }
+        return page;
     }
     catch (error) {
         if (isAbortError(error) && outer.aborted) {
             return null;
         }
         console.error(error);
-        renderCatalogState(view, toErrorState(error), filter);
+        renderCatalogState(view, toErrorState(error), query);
         return null;
     }
 }
