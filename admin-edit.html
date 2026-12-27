@@ -7,6 +7,7 @@
   <meta name="description" content="Навчальна форма редагування рослини каталогу кімнатних рослин.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/states.css">
   <script type="module" src="js/admin-edit-page.js"></script>
 </head>
 <body>
@@ -47,7 +48,12 @@
     </nav>
  
     <h1 class="page__title">Редагування рослини</h1>
-    <p class="page__lead admin-edit__intro">Форма заповнюється поточними даними рослини за параметром адреси. Кнопка «Скасувати зміни» повертає саме ці значення.</p>
+    <p class="page__lead admin-edit__intro">Форма заповнюється даними рослини, отриманими від сервера за параметром адреси. На сервер надсилаються лише змінені поля. Кнопка «Скасувати зміни» повертає останні збережені значення.</p>
+ 
+    <div class="catalog__error" id="load-error" role="alert" hidden>
+      <p class="catalog__error-text" id="load-error-text"></p>
+      <button class="button button--primary" type="button" id="load-retry">Спробувати ще раз</button>
+    </div>
  
     <form class="form" id="edit-form" action="admin-edit.html" method="get" autocomplete="off">
       <input type="hidden" name="id" value="">
@@ -162,15 +168,22 @@
       <p class="form__actions">
         <button class="button button--primary" type="submit">Зберегти зміни</button>
         <button class="button button--secondary" type="reset">Скасувати зміни</button>
+        <button class="button button--secondary" type="button" id="delete-button">Видалити рослину</button>
       </p>
     </form>
  
     <p class="form__status" id="form-status" aria-live="polite"></p>
  
-    <section class="preview" id="preview" aria-labelledby="preview-title" hidden>
-      <h3 id="preview-title">Оновлений об’єкт моделі</h3>
-      <pre class="preview__json" id="preview-json"></pre>
-    </section>
+    <dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <form method="dialog">
+        <h2 id="delete-dialog-title">Видалити рослину?</h2>
+        <p id="delete-dialog-text"></p>
+        <p class="confirm-dialog__actions">
+          <button class="button button--secondary" type="submit" value="cancel" autofocus>Скасувати</button>
+          <button class="button button--primary" type="submit" value="confirm">Видалити</button>
+        </p>
+      </form>
+    </dialog>
  
     <p class="back-link"><a href="admin.html">Повернутися до адміністрування</a></p>
   </main>

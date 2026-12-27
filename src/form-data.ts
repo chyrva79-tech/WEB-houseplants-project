@@ -2,10 +2,14 @@ import { formatLight } from './format.js';
 import { getFieldsByName, requireField, requireInput } from './form-fields.js';
 import { normalizeText, parseOptionalNumber, readText, readTexts, textOrNull } from './form-values.js';
 import { isLightLevel, isMonth } from './guards.js';
-import type { LightLevel, Plant, Season, SeasonCare } from './types/plant.js';
+import type { LightLevel, NewPlant, Plant, Season, SeasonCare } from './types/plant.js';
 import type { NewReview } from './types/review.js';
  
 export type PlantField = 'title' | 'light' | 'waterDays' | 'maxHeight' | 'repotMonths';
+ 
+export type NewParseResult =
+  | { ok: true; plant: NewPlant }
+  | { ok: false; field: PlantField };
  
 export type ParseResult =
   | { ok: true; plant: Plant }
@@ -34,7 +38,7 @@ function readMonths(data: FormData): number[] | null {
   return months.length > 0 && months.every(isMonth) ? months : null;
 }
  
-export function formDataToPlant(data: FormData, id: string): ParseResult {
+export function formDataToNewPlant(data: FormData): NewParseResult {
   const title = normalizeText(readText(data, 'title'));
   if (title === '') {
     return { ok: false, field: 'title' };
@@ -65,7 +69,6 @@ export function formDataToPlant(data: FormData, id: string): ParseResult {
   return {
     ok: true,
     plant: {
-      id,
       title,
       fullTitle: title,
       plantCode: normalizeText(readText(data, 'plantCode')),
@@ -85,6 +88,11 @@ export function formDataToPlant(data: FormData, id: string): ParseResult {
       careBySeason: buildCare(watering, light),
     },
   };
+}
+ 
+export function formDataToPlant(data: FormData, id: string): ParseResult {
+  const parsed = formDataToNewPlant(data);
+  return parsed.ok ? { ok: true, plant: { ...parsed.plant, id } } : parsed;
 }
  
 export function formDataToReview(data: FormData, careDifficulty: number | null): NewReview {

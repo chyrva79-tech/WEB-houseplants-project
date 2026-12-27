@@ -7,6 +7,7 @@
   <meta name="description" content="Навчальна сторінка адміністрування каталогу кімнатних рослин: список рослин і форма додавання.">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/states.css">
   <script type="module" src="js/admin-page.js"></script>
 </head>
 <body>
@@ -40,10 +41,15 @@
  
   <main class="page" id="main-content">
     <h1 class="page__title">Адміністрування каталогу</h1>
-    <p class="page__lead">Ця сторінка – навчальна імітація адміністративного інтерфейсу. Вона не захищена й нічого не зберігає: справжнє збереження даних і перевірка прав доступу потребують серверної частини.</p>
+    <p class="page__lead">Ця сторінка – навчальний адміністративний інтерфейс. Вона не захищена: нові рослини надсилаються на сервер json-server, а перевірка прав доступу потребує справжньої серверної частини.</p>
  
     <section id="plants" aria-labelledby="plants-title">
       <h2 id="plants-title">Рослини в каталозі</h2>
+      <p class="catalog__status" id="plants-status" role="status">Завантаження списку…</p>
+      <div class="catalog__error" id="plants-error" role="alert" hidden>
+        <p class="catalog__error-text" id="plants-error-text"></p>
+        <button class="button button--primary" type="button" id="plants-retry">Спробувати ще раз</button>
+      </div>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="plants-title">
         <table class="data-table">
           <caption class="data-table__caption">Список рослин каталогу «Зелений дім»</caption>
@@ -180,37 +186,7 @@
  
       <p class="form__status" id="form-status" aria-live="polite"></p>
  
-      <section class="preview" id="preview" aria-labelledby="preview-title" hidden>
-        <h3 id="preview-title">Попередній перегляд</h3>
-        <ul class="catalog-list preview__list" id="preview-list"></ul>
-        <h4>Об’єкт моделі у форматі JSON</h4>
-        <pre class="preview__json" id="preview-json"></pre>
-      </section>
  
-        <template id="card-template">
-          <li class="catalog-list__item">
-            <article class="plant-card">
-              <h2 class="plant-card__title"><a class="plant-card__link" href="details.html"></a></h2>
-              <p class="plant-card__media">
-                <img class="plant-card__image" sizes="(max-width: 600px) 320px, 800px"
-                     width="320" height="240" alt="" loading="lazy">
-              </p>
-              <p class="plant-card__badge"></p>
-              <p class="plant-card__meta">Максимальна висота: до <span class="plant-card__height"></span></p>
-              <p class="plant-card__meta">Пересадка: <time class="plant-card__repot" datetime="2027-01"></time></p>
-              <p class="plant-card__text"></p>
-              <div class="plant-card__actions">
-                <button type="button" class="button button--secondary plant-card__action" data-action="favorite" aria-pressed="false">У вибране</button>
-                <button type="button" class="button button--secondary plant-card__action" data-action="toggle-description" aria-expanded="false">Показати опис</button>
-                <p class="plant-card__description" hidden></p>
-              </div>
-              <div class="plant-card__footer">
-                <p class="plant-card__water">Полив: раз на <data class="plant-card__number" value="0"></data></p>
-                <p class="plant-card__pet"></p>
-              </div>
-            </article>
-          </li>
-        </template>
     </section>
   </main>
  

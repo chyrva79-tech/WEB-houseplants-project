@@ -22,7 +22,7 @@ function readMonths(data) {
     const months = readTexts(data, 'repotMonths').map((value) => Number(value));
     return months.length > 0 && months.every(isMonth) ? months : null;
 }
-export function formDataToPlant(data, id) {
+export function formDataToNewPlant(data) {
     const title = normalizeText(readText(data, 'title'));
     if (title === '') {
         return { ok: false, field: 'title' };
@@ -53,7 +53,6 @@ export function formDataToPlant(data, id) {
     return {
         ok: true,
         plant: {
-            id,
             title,
             fullTitle: title,
             plantCode: normalizeText(readText(data, 'plantCode')),
@@ -73,6 +72,10 @@ export function formDataToPlant(data, id) {
             careBySeason: buildCare(watering, light),
         },
     };
+}
+export function formDataToPlant(data, id) {
+    const parsed = formDataToNewPlant(data);
+    return parsed.ok ? { ok: true, plant: { ...parsed.plant, id } } : parsed;
 }
 export function formDataToReview(data, careDifficulty) {
     return {
