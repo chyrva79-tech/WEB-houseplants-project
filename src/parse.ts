@@ -1,4 +1,5 @@
 import { isLightLevel } from './guards.js';
+import type { Page } from './types/catalog-query.js';
 import { SEASONS } from './types/plant.js';
 import type { Plant, SeasonCare } from './types/plant.js';
 import type { Tip } from './types/tip.js';
@@ -71,5 +72,38 @@ export function parseList<T>(json: string, isItem: (value: unknown) => value is 
 export function parseOne<T>(json: string, isItem: (value: unknown) => value is T): T | null {
   const data: unknown = JSON.parse(json);
   return isItem(data) ? data : null;
+}
+ 
+export interface PageResponse {
+  first: number;
+  prev: number | null;
+  pages: number;
+  items: number;
+  data: readonly unknown[];
+}
+ 
+export function isPageResponse(value: unknown): value is PageResponse {
+  return isRecord(value)
+    && typeof value.first === 'number'
+    && (value.prev === null || typeof value.prev === 'number')
+    && typeof value.pages === 'number'
+    && typeof value.items === 'number'
+    && Array.isArray(value.data);
+}
+ 
+export function parsePageResponse<T>(
+  json: string,
+  isItem: (value: unknown) => value is T,
+): Page<T> | null {
+  const response: unknown = JSON.parse(json);
+  if (!isPageResponse(response)) {
+    return null;
+  }
+  return {
+    data: response.data.filter(isItem),
+    page: response.prev === null ? response.first : response.prev + 1,
+    pages: response.pages,
+    total: response.items,
+  };
 }
  

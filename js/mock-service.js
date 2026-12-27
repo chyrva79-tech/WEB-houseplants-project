@@ -1,9 +1,11 @@
-import { filterByQuery } from './collection.js';
-import { plants } from './data.js';
+import { applyFilters, filterByQuery } from './collection.js';
+import { plants as seedPlants } from './data.js';
 import { delay } from './delay.js';
 import { NotFoundError, ServiceError } from './errors.js';
+import { paginate } from './paginate.js';
 import { isPlant, isTip, parseList, parseOne } from './parse.js';
 import { tips } from './tips-data.js';
+import { PER_PAGE } from './types/catalog-query.js';
 export const DEFAULT_MOCK_OPTIONS = {
     minDelayMs: 300,
     maxDelayMs: 1200,
@@ -21,8 +23,49 @@ async function respond(body, options, signal) {
     }
     return JSON.stringify(body);
 }
-export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
+export function createMockService(options = DEFAULT_MOCK_OPTIONS, store = {}) {
+    const { initial = seedPlants, generateId = () => crypto.randomUUID() } = store;
+    let plants = [...initial];
+    async function readStored(body, signal) {
+        const plant = parseOne(await respond(body, options, signal), isPlant);
+        if (plant === null) {
+            throw new ServiceError('Некоректна відповідь імітації');
+        }
+        return plant;
+    }
     return {
+        async getPage(query, signal) {
+            const sorted = applyFilters(plants, query);
+            const page = paginate(sorted, query.page, PER_PAGE);
+            await respond(page, options, signal);
+            return page;
+        },
+        async createPlant(plant, signal) {
+            const created = { ...plant, id: generateId() };
+            const stored = await readStored(created, signal);
+            plants = [...plants, stored];
+            return stored;
+        },
+        async updatePlant(id, patch, signal) {
+            const current = plants.find((item) => item.id === id);
+            if (current === undefined) {
+                await respond(null, options, signal);
+                throw new NotFoundError(id);
+            }
+            const stored = await readStored({ ...current, ...patch, id }, signal);
+            plants = plants.map((item) => (item.id === id ? stored : item));
+            return stored;
+        },
+        async deletePlant(id, signal) {
+            const current = plants.find((item) => item.id === id);
+            if (current === undefined) {
+                await respond(null, options, signal);
+                throw new NotFoundError(id);
+            }
+            const removed = await readStored(current, signal);
+            plants = plants.filter((item) => item.id !== id);
+            return removed;
+        },
         async getPlants(signal) {
             return parseList(await respond(plants, options, signal), isPlant);
         },
