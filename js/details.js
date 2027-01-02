@@ -35,8 +35,10 @@ function createCareRow(season, entry) {
     name.textContent = formatSeason(season);
     const watering = document.createElement('td');
     watering.className = 'data-table__num';
+    watering.dataset.label = 'Частота поливу';
     watering.append('раз на ', createDataValue(formatDays(entry.watering), entry.watering));
     const light = document.createElement('td');
+    light.dataset.label = 'Освітлення';
     light.textContent = entry.lightText;
     row.append(name, watering, light);
     return row;
