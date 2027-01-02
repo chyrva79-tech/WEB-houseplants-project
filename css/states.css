@@ -131,8 +131,10 @@
     color: var(--color-accent);
   }
  
-  .pagination__link:hover {
-    background-color: var(--color-row);
+  @media (hover: hover) {
+    .pagination__link:hover {
+      background-color: var(--color-row);
+    }
   }
  
   .pagination__current {

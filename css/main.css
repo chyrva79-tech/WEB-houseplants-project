@@ -132,9 +132,11 @@
     text-underline-offset: 0.2em;
   }
  
-  a:hover {
-    color: var(--color-accent-hover);
-    text-decoration-thickness: 2px;
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-accent-hover);
+      text-decoration-thickness: 2px;
+    }
   }
  
   :focus-visible {
@@ -253,8 +255,10 @@
     text-decoration: none;
   }
  
-  .site-nav__link:hover {
-    background-color: var(--color-accent-soft);
+  @media (hover: hover) {
+    .site-nav__link:hover {
+      background-color: var(--color-accent-soft);
+    }
   }
  
   .site-nav__link[aria-current="page"] {
@@ -357,8 +361,10 @@
     text-decoration: none;
   }
  
-  .plant-card__link:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    .plant-card__link:hover {
+      text-decoration: underline;
+    }
   }
  
   .plant-card__media {
@@ -777,9 +783,11 @@
     color: var(--color-on-accent);
   }
  
-  .button--primary:hover {
-    border-color: var(--color-accent-hover);
-    background-color: var(--color-accent-hover);
+  @media (hover: hover) {
+    .button--primary:hover {
+      border-color: var(--color-accent-hover);
+      background-color: var(--color-accent-hover);
+    }
   }
  
   .button--secondary {
@@ -787,8 +795,10 @@
     color: var(--color-accent);
   }
  
-  .button--secondary:hover {
-    background-color: var(--color-accent-soft);
+  @media (hover: hover) {
+    .button--secondary:hover {
+      background-color: var(--color-accent-soft);
+    }
   }
  
   .button:focus-visible {
@@ -992,8 +1002,10 @@
     cursor: pointer;
   }
  
-  .chip:hover {
-    background-color: var(--color-accent-soft);
+  @media (hover: hover) {
+    .chip:hover {
+      background-color: var(--color-accent-soft);
+    }
   }
  
   .chip__input {
@@ -2057,6 +2069,49 @@
   @media (width >= 40rem) {
     .photo__image {
       aspect-ratio: 3 / 4;
+    }
+  }
+}
+ 
+/* ---------- 24. ЛР16: спосіб введення ---------- */
+@layer components {
+ 
+  /* прапорці й перемикачі мають розмір не менше 24 px (WCAG 2.5.8) для будь-якого пристрою введення */
+  .form__radio,
+  .form__checkbox {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+ 
+  /* на сенсорному екрані цілі натискання не менші за 2,75rem (44 px); для миші розміри лишаються компактними */
+  @media (pointer: coarse) {
+    .chip,
+    .button,
+    .site-nav__link,
+    .filters__control,
+    .search__input,
+    .form__control,
+    .plant-card__action,
+    .pagination__link,
+    .pagination__current {
+      min-block-size: 2.75rem;
+    }
+ 
+    .site-nav__link,
+    .pagination__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    .form__choice,
+    .form__check-label,
+    .breadcrumbs__link,
+    .toc__list a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
     }
   }
 }
