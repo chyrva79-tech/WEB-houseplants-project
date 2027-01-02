@@ -831,18 +831,21 @@
   /* шапка: на вузькому екрані області стоять стовпцем, ширші каркаси переписують лише сітку (ЛР16) */
   .site-header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "brand"
-      "nav"
-      "extra"
-      "owner";
+      "brand menu"
+      "extra extra"
+      "owner owner";
     align-items: center;
     gap: var(--space-s) var(--space-l);
   }
  
   .brand {
     grid-area: brand;
+  }
+ 
+  .site-header__menu {
+    grid-area: menu;
   }
  
   .site-nav {
@@ -1741,6 +1744,10 @@
   }
  
   @media (width >= 40rem) {
+    .site-header__menu {
+      display: none;
+    }
+ 
     .site-header {
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas:
@@ -1814,6 +1821,60 @@
  
     .plant-details--extra > #related {
       align-self: start;
+    }
+  }
+}
+ 
+/* ---------- 21. ЛР16: навігація через popover ---------- */
+@layer components {
+ 
+  /* на вузькому екрані меню – popover у верхньому шарі, відкривається кнопкою без JavaScript */
+  .site-nav[popover] {
+    inset: 4.5rem var(--space-m) auto auto;
+    inline-size: min(20rem, calc(100% - 2 * var(--space-m)));
+    margin: 0;
+    padding: var(--space-s);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+  }
+ 
+  .site-nav[popover] .site-nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+ 
+  .site-nav[popover] .site-nav__link {
+    display: block;
+    padding-block: var(--space-s);
+  }
+ 
+  @media (width >= 40rem) {
+ 
+    /* з 40rem те саме меню стоїть у шапці, popover лише позначає елемент */
+    .site-nav[popover] {
+      position: static;
+      display: block;
+      inline-size: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+ 
+    .site-nav[popover] .site-nav__list {
+      flex-direction: row;
+      align-items: center;
+    }
+ 
+    .site-nav[popover] .site-nav__link {
+      display: inline-block;
+      padding-block: var(--space-xs);
     }
   }
 }
