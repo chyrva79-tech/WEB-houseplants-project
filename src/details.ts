@@ -9,6 +9,13 @@ import {
   formatPetSafe,
   formatSeason,
 } from './format.js';
+import {
+  PORTRAIT_SIZES,
+  SQUARE_SIZES,
+  buildPortraitSrcset,
+  buildSquareSrcset,
+  hasResponsiveImages,
+} from './image-sources.js';
 import type { ErrorInfo } from './load-state.js';
 import { SEASONS } from './types/plant.js';
 import type { Plant, Season, SeasonCare } from './types/plant.js';
@@ -69,7 +76,19 @@ export function createDetails(plant: Plant, template: HTMLTemplateElement): HTML
   requireElement('.plant-details__description', HTMLParagraphElement, article).textContent = plant.description;
  
   const image = requireElement('.photo__image', HTMLImageElement, article);
-  image.src = plant.image;
+  if (hasResponsiveImages(plant.id, plant.image)) {
+    const source = requireElement('.photo__source', HTMLSourceElement, article);
+    source.srcset = buildPortraitSrcset(plant.id);
+    source.sizes = PORTRAIT_SIZES;
+    image.sizes = SQUARE_SIZES;
+    image.srcset = buildSquareSrcset(plant.id);
+    image.src = `images/${encodeURIComponent(plant.id)}-square-720.webp`;
+  } else {
+    article.querySelector('.photo__source')?.remove();
+    image.removeAttribute('width');
+    image.removeAttribute('height');
+    image.src = plant.image;
+  }
   image.alt = plant.imageAlt;
   requireElement('.photo__caption', HTMLElement, article).textContent = `${plant.fullTitle} в домашніх умовах`;
  

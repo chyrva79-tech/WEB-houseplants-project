@@ -1,6 +1,7 @@
 import { requireElement } from './dom.js';
 import { buildDetailsUrl, formatDays, formatHeight, formatLight, formatMonth, formatMonthValue, formatPetSafe, } from './format.js';
 import { createHighlightedText } from './highlight.js';
+import { CARD_FALLBACK_WIDTH, CARD_SIZES, buildImagePath, buildSrcset, hasResponsiveImages, } from './image-sources.js';
 export function createCard(plant, template, options = {}) {
     const { query = '', favorites = new Set() } = options;
     const fragment = document.importNode(template.content, true);
@@ -13,8 +14,14 @@ export function createCard(plant, template, options = {}) {
     link.replaceChildren(...createHighlightedText(plant.title, query));
     link.href = buildDetailsUrl(plant.id, document.baseURI);
     const image = requireElement('.plant-card__image', HTMLImageElement, card);
-    image.src = plant.imageSmall;
-    image.srcset = `${plant.imageSmall} 320w, ${plant.image} 800w`;
+    if (hasResponsiveImages(plant.id, plant.image)) {
+        image.sizes = CARD_SIZES;
+        image.srcset = buildSrcset(plant.id);
+        image.src = buildImagePath(plant.id, CARD_FALLBACK_WIDTH);
+    }
+    else {
+        image.src = plant.imageSmall;
+    }
     image.alt = plant.imageAlt;
     image.title = plant.title;
     const badge = requireElement('.plant-card__badge', HTMLParagraphElement, card);

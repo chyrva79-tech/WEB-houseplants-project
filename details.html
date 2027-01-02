@@ -92,7 +92,10 @@
  
         <div class="plant-details__layout">
           <figure class="photo">
-            <img class="photo__image" width="800" height="600" alt="">
+            <picture class="photo__picture">
+              <source class="photo__source" media="(width >= 40rem)" type="image/webp">
+              <img class="photo__image" src="images/logo.svg" width="720" height="720" alt="" fetchpriority="high" decoding="async">
+            </picture>
             <figcaption class="photo__caption"></figcaption>
           </figure>
  
@@ -138,8 +141,8 @@
           <article class="plant-card">
             <h2 class="plant-card__title"><a class="plant-card__link" href="details.html"></a></h2>
             <p class="plant-card__media">
-              <img class="plant-card__image" sizes="(max-width: 600px) 320px, 800px"
-                   width="320" height="240" alt="" loading="lazy">
+              <img class="plant-card__image" src="images/logo.svg"
+                   width="960" height="720" alt="" loading="lazy" decoding="async">
             </p>
             <p class="plant-card__badge"></p>
             <p class="plant-card__meta">Максимальна висота: до <span class="plant-card__height"></span></p>

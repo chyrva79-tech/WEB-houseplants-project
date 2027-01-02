@@ -1,5 +1,6 @@
 import { requireElement } from './dom.js';
 import { formatDays, formatHeight, formatLight, formatMonth, formatMonthValue, formatPetSafe, formatSeason, } from './format.js';
+import { PORTRAIT_SIZES, SQUARE_SIZES, buildPortraitSrcset, buildSquareSrcset, hasResponsiveImages, } from './image-sources.js';
 import { SEASONS } from './types/plant.js';
 function capitalize(text) {
     return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
@@ -50,7 +51,20 @@ export function createDetails(plant, template) {
     requireElement('.plant-details__title', HTMLHeadingElement, article).textContent = plant.fullTitle;
     requireElement('.plant-details__description', HTMLParagraphElement, article).textContent = plant.description;
     const image = requireElement('.photo__image', HTMLImageElement, article);
-    image.src = plant.image;
+    if (hasResponsiveImages(plant.id, plant.image)) {
+        const source = requireElement('.photo__source', HTMLSourceElement, article);
+        source.srcset = buildPortraitSrcset(plant.id);
+        source.sizes = PORTRAIT_SIZES;
+        image.sizes = SQUARE_SIZES;
+        image.srcset = buildSquareSrcset(plant.id);
+        image.src = `images/${encodeURIComponent(plant.id)}-square-720.webp`;
+    }
+    else {
+        article.querySelector('.photo__source')?.remove();
+        image.removeAttribute('width');
+        image.removeAttribute('height');
+        image.src = plant.image;
+    }
     image.alt = plant.imageAlt;
     requireElement('.photo__caption', HTMLElement, article).textContent = `${plant.fullTitle} в домашніх умовах`;
     requireElement('.specs', HTMLDListElement, article).append(createSpecRow('Вимоги до світла', `${capitalize(formatLight(plant.light))} світло`), createSpecRow('Частота поливу', createDataValue(`раз на ${formatDays(plant.watering)}`, plant.watering)), createSpecRow('Максимальна висота', createDataValue(`до ${formatHeight(plant.maxHeight)}`, plant.maxHeight)), createSpecRow('Найкращий час пересадки', createTimeValue(formatMonth(plant.repotMonth).toLowerCase(), formatMonthValue(plant.repotMonth))), createSpecRow('Безпечна для тварин', capitalize(formatPetSafe(plant.petSafe))));
