@@ -828,16 +828,30 @@
 /* ---------- 7. ЛР6: компонування через flexbox ---------- */
 @layer components {
  
-  /* шапка: логотип, меню й пошук в один рядок, підпис автора під ними */
+  /* шапка: на вузькому екрані області стоять стовпцем, ширші каркаси переписують лише сітку (ЛР16) */
   .site-header {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "nav"
+      "extra"
+      "owner";
     align-items: center;
     gap: var(--space-s) var(--space-l);
   }
  
   .brand {
-    flex: none;
+    grid-area: brand;
+  }
+ 
+  .site-nav {
+    grid-area: nav;
+  }
+ 
+  .site-header__favorites,
+  .search {
+    grid-area: extra;
   }
  
   .site-nav__list {
@@ -850,10 +864,8 @@
     margin: 0;
   }
  
-  /* auto забирає вільне місце й притискає пошук праворуч */
   .search {
-    flex: 0 1 30rem;
-    margin-inline-start: auto;
+    inline-size: min(100%, 30rem);
     min-inline-size: 0;
   }
  
@@ -876,7 +888,7 @@
   }
  
   .site-header__owner {
-    flex-basis: 100%;
+    grid-area: owner;
     margin: 0;
   }
  
@@ -1305,18 +1317,23 @@
 /* ---------- 14. ЛР7: сторінка рослини ---------- */
 @layer components {
  
-  /* фото й характеристики в два стовпці, на вузькому екрані в один */
+  /* фото й характеристики: на вузькому екрані одна область під іншою, у два стовпці з 40rem (ЛР16) */
   .plant-details__layout {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "photo"
+      "specs";
     gap: var(--space-l);
   }
  
   .plant-details__layout .photo {
+    grid-area: photo;
     flex: none;
   }
  
   .plant-details__specs {
+    grid-area: specs;
     flex: none;
   }
  
@@ -1437,11 +1454,6 @@
  
 /* ---------- 17. ЛР9: фільтри, статистика, підсвічування ---------- */
 @layer components {
- 
-  /* лічильник вибраного стає останнім у рядку, бо пошук переїхав у фільтри */
-  .site-header__favorites {
-    margin-inline-start: auto;
-  }
  
   /* панель статистики: стільки колонок, скільки вміститься */
   .stats {
@@ -1610,6 +1622,199 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+ 
+/* ---------- 20. ЛР16: каркас сторінок, mobile first ---------- */
+@layer components {
+ 
+  /* каталог: на вузькому екрані області йдуть стовпцем у порядку розмітки */
+  .catalog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "notice"
+      "filters"
+      "stats"
+      "status"
+      "error"
+      "list"
+      "pagination"
+      "noscript";
+    row-gap: 0;
+  }
+ 
+  .catalog__title {
+    grid-area: title;
+    margin-block-start: 0;
+  }
+ 
+  .catalog > .notice {
+    grid-area: notice;
+  }
+ 
+  .catalog > .filters {
+    grid-area: filters;
+  }
+ 
+  .catalog > .stats {
+    grid-area: stats;
+  }
+ 
+  .catalog > .catalog__status {
+    grid-area: status;
+  }
+ 
+  .catalog > .catalog__error {
+    grid-area: error;
+  }
+ 
+  .catalog > .catalog-list {
+    grid-area: list;
+  }
+ 
+  .catalog > .pagination {
+    grid-area: pagination;
+  }
+ 
+  .catalog > noscript {
+    grid-area: noscript;
+  }
+ 
+  /* рядок чипів прокручується вбок, а не розтягує сторінку; без min-inline-size: 0 у fieldset вона б поїхала */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-block-end: var(--space-xs);
+    scrollbar-width: thin;
+  }
+ 
+  .chip {
+    flex: none;
+  }
+ 
+  /* сторінка рослини: стаття, поради, схожі рослини й відгук – області однієї сітки */
+  .page--details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "crumbs"
+      "notice"
+      "status"
+      "article"
+      "tips"
+      "related"
+      "review";
+  }
+ 
+  .page--details > .breadcrumbs {
+    grid-area: crumbs;
+  }
+ 
+  .page--details > .notice {
+    grid-area: notice;
+  }
+ 
+  .page--details > .catalog__status {
+    grid-area: status;
+  }
+ 
+  .page--details > #details-root {
+    grid-area: article;
+  }
+ 
+  .plant-details--extra {
+    display: contents;
+  }
+ 
+  .plant-details--extra > #tips {
+    grid-area: tips;
+  }
+ 
+  .plant-details--extra > #related {
+    grid-area: related;
+  }
+ 
+  .page--details > .plant-details--review {
+    grid-area: review;
+  }
+ 
+  @media (width >= 40rem) {
+    .site-header {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "brand nav"
+        "extra extra"
+        "owner owner";
+    }
+ 
+    .plant-details__layout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "photo specs";
+    }
+ 
+    .chips {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      padding-block-end: 0;
+    }
+  }
+ 
+  @media (width >= 64rem) {
+    .site-header {
+      grid-template-columns: auto auto minmax(0, 1fr);
+      grid-template-areas:
+        "brand nav extra"
+        "owner owner owner";
+    }
+ 
+    .site-header__favorites,
+    .search {
+      justify-self: end;
+    }
+ 
+    .catalog {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      grid-template-areas:
+        "title title"
+        "filters notice"
+        "filters stats"
+        "filters status"
+        "filters error"
+        "filters list"
+        "filters pagination"
+        "filters noscript";
+      column-gap: var(--space-l);
+    }
+ 
+    .catalog > .filters {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      align-self: start;
+    }
+ 
+    .filters__group,
+    .filters__field {
+      flex: none;
+    }
+ 
+    .page--details {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      grid-template-areas:
+        "crumbs crumbs"
+        "notice notice"
+        "status status"
+        "article related"
+        "tips related"
+        "review review";
+      column-gap: var(--space-l);
+    }
+ 
+    .plant-details--extra > #related {
+      align-self: start;
+    }
   }
 }
  
